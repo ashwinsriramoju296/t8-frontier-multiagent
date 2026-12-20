@@ -1,0 +1,17 @@
+{
+  "__comment": "Proof file for BLOCKED-TOOL (no live Grafana in the run window). Panels read the JSON that p1_neows/run.py, p2_ecg/run.py and p3_tox21/run.py write to reports/.",
+  "title": "Track 8 Day 1 - three frontier signals",
+  "panels": [
+    {"title": "P1 approaches scored", "type": "stat",
+     "target": "reports/p1_report.json -> approaches_scored", "thresholds": [1, 5]},
+    {"title": "P1 action split", "type": "bargauge",
+     "target": "reports/p1_report.json -> actions", "thresholds": [1, 3]},
+    {"title": "P2 sensitivity", "type": "gauge",
+     "target": "reports/p2_report.json -> metrics.sensitivity", "thresholds": [0.9, 0.95]},
+    {"title": "P2 PPV", "type": "gauge",
+     "target": "reports/p2_report.json -> metrics.ppv", "thresholds": [0.9, 0.95]},
+    {"title": "P3 best AUROC", "type": "stat",
+     "target": "reports/p3_report.json -> best_endpoint.auroc", "thresholds": [0.7, 0.85]}
+  ],
+  "alert_rule": {"name": "P2 detector regression", "expr": "p2_metrics_sensitivity < 0.90", "for": "5m"}
+}

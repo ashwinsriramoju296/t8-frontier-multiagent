@@ -1,0 +1,43 @@
+{
+  "__comment": "Proof file for BLOCKED-TOOL (no live Neon/Postgres in the run window). Tables that would hold the three pieces.",
+  "tables": {
+    "neo_approach": {
+      "columns": {
+        "neo_id": "text primary key",
+        "name": "text",
+        "date": "date",
+        "diameter_km": "double precision",
+        "velocity_kms": "double precision",
+        "miss_km": "double precision",
+        "energy_mt": "double precision",
+        "risk_index": "double precision",
+        "action": "text check (action in ('MONITOR','RADAR-FOLLOWUP','TLE-REFRESH'))"
+      },
+      "indexes": ["(risk_index desc)"]
+    },
+    "ecg_detection_run": {
+      "columns": {
+        "record": "text",
+        "lead": "text",
+        "fs": "integer",
+        "detected": "integer",
+        "reference": "integer",
+        "sensitivity": "double precision",
+        "ppv": "double precision",
+        "tolerance_s": "double precision",
+        "created_at": "timestamptz default now()"
+      },
+      "indexes": ["(record, created_at desc)"]
+    },
+    "tox_screen": {
+      "columns": {
+        "mol_id": "text",
+        "endpoint": "text",
+        "score": "double precision",
+        "label": "integer null",
+        "model_auroc": "double precision"
+      },
+      "indexes": ["(endpoint, score desc)"]
+    }
+  }
+}
