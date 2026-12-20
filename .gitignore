@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+# Data is fetched, not committed (binary / large). Run scripts/fetch_data.py.
+data/
