@@ -1,0 +1,26 @@
+{
+  "track": 8,
+  "track_name": "AI-First Frontier Engineering Multi-Agent",
+  "day": 1,
+  "date": "2026-12-20",
+  "label": "PROTOTYPE",
+  "pieces": 3,
+  "agents_per_piece": 7,
+  "datasets_used": [
+    {"id": 5, "name": "NASA NeoWs API (Asteroid Threat)", "piece": "P1"},
+    {"id": 14, "name": "PhysioNet MIT-BIH Arrhythmia Database mitdb 1.0.0", "piece": "P2"},
+    {"id": 17, "name": "Tox21 (DeepChem dc.molnet.load_tox21)", "piece": "P3"}
+  ],
+  "countries": {"P1": "Bahrain", "P2": "Monaco", "P3": "EU"},
+  "industries": {
+    "P1": {"primary": "Space", "fusion2": "Satellite Communications", "fusion3": "Radar Systems"},
+    "P2": {"primary": "Bio Instrumentation", "fusion2": "Hotel/Resorts", "fusion3": "Telecommunication"},
+    "P3": {"primary": "Manufacturing", "fusion2": "Oil", "fusion3": "Fashion"}
+  },
+  "blocked_tools": [
+    {"tool": "hosted live link (Grafana/Neon/Docker daemon)", "status": "BLOCKED-TOOL",
+     "proof": ["Dockerfile", "grafana.json", "schema.json"]}
+  ],
+  "tests": {"command": "python3 -m unittest discover -s tests -t . -v", "count": 32},
+  "status": {"P1": "PASS", "P2": "PASS", "P3": "PASS"}
+}
