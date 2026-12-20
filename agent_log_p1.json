@@ -1,0 +1,18 @@
+{
+  "piece": "P1",
+  "track": 8,
+  "day": 1,
+  "title": "Impact-Energy Triage Board for a National Space Operator",
+  "dataset": "NASA NeoWs API (Asteroid Threat) - inventory #5",
+  "prototype": true,
+  "run_id": "2026-12-20-t8-d1",
+  "agents": [
+    {"role": "Research", "input": "inventory.md #5 NASA NeoWs API; industry slots Space / Satellite Comms / Radar Systems", "action": "Checked which of the 26 datasets returns real object geometry and approach data over a public API with no key cost", "output": "NeoWs feed is the only Space dataset that gives diameter, velocity and miss distance per object per day; used as the single source for all three actions", "status": "done"},
+    {"role": "Data", "input": "NASA NeoWs feed 2026-12-20..2026-12-21", "action": "Fetched feed with DEMO_KEY, stored data/neows_feed.json, parsed Earth approaches only", "output": "11 elements, 11 Earth approaches scored, density fixed at 3000.0 kg/m3", "status": "done"},
+    {"role": "Model", "input": "diameter km, relative velocity km/s, miss distance km", "action": "Sphere mass model, kinetic energy, TNT conversion, log risk index = log10(E_Mt) - log10(miss in Earth radii)", "output": "Top object (2019 MG2): 370.4 Mt if it hit, miss 71610954 km, risk index -1.4821", "status": "done"},
+    {"role": "Build", "input": "p1_neows/screening.py + run.py", "action": "Pure-stdlib module and runner; writes reports/p1_report.json", "output": "8 unit tests cover energy scaling, sort order, triage and density assumption", "status": "done"},
+    {"role": "Observe", "input": "ranked approach list", "action": "Rank triage instead of absolute thresholds, because a benign day has every miss distance above 6e7 km", "output": "Operator split: {'MONITOR': 8, 'RADAR-FOLLOWUP': 3, 'TLE-REFRESH': 0}", "status": "done"},
+    {"role": "Creative", "input": "one board, two operator teams, one budget", "action": "Turned the ranking into two different actions (radar tasking vs TLE refresh) so the buyer sees a decision, not a number", "output": "Board answers: which objects need radar time today, which need only a fresh element set", "status": "done"},
+    {"role": "Chief", "input": "risk index, buyer archetype, country", "action": "Killed the absolute-threshold version and shipped rank triage; set alert budget to the top quarter of the feed", "output": "Decision: rank triage with a stated 3 g/cm3 density assumption; risk killed: a fake 'asteroid alert' on a quiet day", "status": "done"}
+  ]
+}

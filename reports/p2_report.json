@@ -1,0 +1,12 @@
+{
+  "piece": "P2",
+  "dataset": "PhysioNet MIT-BIH Arrhythmia Database (mitdb 1.0.0), inventory #14",
+  "record": "100",
+  "lead": "MLII",
+  "fs": 360.0,
+  "n_samples": 650000,
+  "reference_beats": 2273,
+  "metrics": {"tp": 2151, "reference": 2273, "detected": 2268, "sensitivity": 0.9463, "ppv": 0.9484, "f1": 0.9474},
+  "tolerance_s": 0.15,
+  "pass": true
+}

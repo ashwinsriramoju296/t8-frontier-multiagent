@@ -1,0 +1,16 @@
+{
+  "piece": "P3",
+  "dataset": "Tox21 (DeepChem dc.molnet.load_tox21()), inventory #17",
+  "n_molecules": 7831,
+  "endpoints_tested": 6,
+  "best_endpoint": {"endpoint": "NR-AhR", "n_total": 6549, "n_train": 5239, "n_test": 1310, "positives": 768, "auroc": 0.881, "precision": 0.3649, "recall": 0.8182},
+  "all": [
+    {"endpoint": "NR-AR", "n_total": 7265, "n_train": 5812, "n_test": 1453, "positives": 309, "auroc": 0.8125, "precision": 0.2167, "recall": 0.6471},
+    {"endpoint": "NR-AR-LBD", "n_total": 6758, "n_train": 5406, "n_test": 1352, "positives": 237, "auroc": 0.8201, "precision": 0.2628, "recall": 0.6429},
+    {"endpoint": "NR-AhR", "n_total": 6549, "n_train": 5239, "n_test": 1310, "positives": 768, "auroc": 0.881, "precision": 0.3649, "recall": 0.8182},
+    {"endpoint": "NR-Aromatase", "n_total": 5821, "n_train": 4656, "n_test": 1165, "positives": 300, "auroc": 0.797, "precision": 0.1365, "recall": 0.6296},
+    {"endpoint": "NR-ER", "n_total": 6193, "n_train": 4954, "n_test": 1239, "positives": 793, "auroc": 0.7, "precision": 0.2838, "recall": 0.535},
+    {"endpoint": "NR-ER-LBD", "n_total": 6955, "n_train": 5564, "n_test": 1391, "positives": 350, "auroc": 0.7843, "precision": 0.1459, "recall": 0.7069}
+  ],
+  "pass": true
+}

@@ -1,0 +1,18 @@
+{
+  "piece": "P3",
+  "track": 8,
+  "day": 1,
+  "title": "Chemical Hazard Triage Queue for Feedstock and Consumer Exposure",
+  "dataset": "Tox21 (DeepChem dc.molnet.load_tox21) - inventory #17",
+  "prototype": true,
+  "run_id": "2026-12-20-t8-d1",
+  "agents": [
+    {"role": "Research", "input": "inventory.md #17 Tox21 via DeepChem", "action": "Confirmed 12 assay endpoints and that SMILES plus binary labels are in one CSV, no library needed", "output": "12 endpoints, sparse positives, so AUROC is the only honest headline metric", "status": "done"},
+    {"role": "Data", "input": "deepchemdata tox21.csv.gz (7831 molecules)", "action": "Decompressed, kept header, filtered rows without a label for the chosen endpoint", "output": "7831 molecules loaded, 6549 labelled rows for NR-AhR", "status": "done"},
+    {"role": "Model", "input": "SMILES strings", "action": "Character 3-gram features plus atom flags, L2 logistic regression with class weights, deterministic 80/20 split seed 8", "output": "Best endpoint NR-AhR: 6 endpoints tested, AUROC 0.881, precision 0.3649, recall 0.8182", "status": "done"},
+    {"role": "Build", "input": "p3_tox21/tox.py + run.py", "action": "Stdlib-only training loop and Mann-Whitney AUROC with tie handling", "output": "10 unit tests cover n-grams, AUROC edge cases, split disjointness, determinism, probability range", "status": "done"},
+    {"role": "Observe", "input": "probabilities on the held-out split", "action": "Reported precision and recall at 0.5 as well as AUROC, because positives are rare and AUROC alone hides the false positive load", "output": "Precision 0.3649 at 0.5: the 0.5 cut is not usable, ranking is", "status": "done"},
+    {"role": "Creative", "input": "rare-positive problem", "action": "Reframed the output for the buyer as a triage queue for the next wet-lab run, not as a yes/no safety verdict", "output": "Piece states: 20 molecules per week screened, ranking decides the order, wet lab decides the answer", "status": "done"},
+    {"role": "Chief", "input": "AUROC, precision, endpoint choice", "action": "Chose to report 6 endpoints and pick the best by AUROC, rather than tune one endpoint until it looked good", "output": "Decision: NR-AhR shipped as the demo endpoint; risk killed: presenting a 0.36-precision model as a safety filter", "status": "done"}
+  ]
+}

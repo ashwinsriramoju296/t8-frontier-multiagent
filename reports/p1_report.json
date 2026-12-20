@@ -1,0 +1,20 @@
+{
+  "piece": "P1",
+  "dataset": "NASA NeoWs API (Asteroid Threat), inventory #5",
+  "element_count": 11,
+  "approaches_scored": 11,
+  "actions": {"MONITOR": 8, "RADAR-FOLLOWUP": 3, "TLE-REFRESH": 0},
+  "density_kg_m3": 3000.0,
+  "top": {
+    "neo_id": "3843051", "name": "(2019 MG2)", "date": "2026-12-21",
+    "diameter_km": 0.160525, "velocity_kms": 21.84, "miss_km": 71610954.0,
+    "energy_mt": 370.38010874038196, "risk_index": -1.4821, "action": "RADAR-FOLLOWUP"
+  },
+  "watchlist": [
+    {"neo_id": "3843051", "name": "(2019 MG2)", "date": "2026-12-21", "diameter_km": 0.160525, "velocity_kms": 21.84, "miss_km": 71610954.0, "energy_mt": 370.38010874038196, "risk_index": -1.4821, "action": "RADAR-FOLLOWUP"},
+    {"neo_id": "3702318", "name": "(2014 YC)", "date": "2026-12-21", "diameter_km": 0.151197, "velocity_kms": 16.903, "miss_km": 71951906.6, "energy_mt": 185.38334438781158, "risk_index": -1.7848, "action": "RADAR-FOLLOWUP"},
+    {"neo_id": "3348144", "name": "(2006 TL)", "date": "2026-12-21", "diameter_km": 0.071374, "velocity_kms": 9.744, "miss_km": 54375014.3, "energy_mt": 6.479845784141577, "risk_index": -3.1196, "action": "RADAR-FOLLOWUP"},
+    {"neo_id": "3736682", "name": "(2015 XG352)", "date": "2026-12-21", "diameter_km": 0.034162, "velocity_kms": 28.17, "miss_km": 71603365.4, "energy_mt": 5.938895856349949, "risk_index": -3.277, "action": "MONITOR"},
+    {"neo_id": "3766590", "name": "(2017 BW)", "date": "2026-12-20", "diameter_km": 0.086207, "velocity_kms": 4.072, "miss_km": 30210933.3, "energy_mt": 1.9944613033112208, "risk_index": -3.3761, "action": "MONITOR"}
+  ]
+}
