@@ -8,6 +8,8 @@ from __future__ import annotations
 import gzip
 import os
 import sys
+import time
+import urllib.error
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -24,10 +26,18 @@ FILES = {
 TOX21_GZ = "https://deepchemdata.s3-us-west-1.amazonaws.com/datasets/tox21.csv.gz"
 
 
-def get(url: str) -> bytes:
-    req = urllib.request.Request(url, headers={"User-Agent": "t8-frontier/1.0"})
-    with urllib.request.urlopen(req, timeout=120) as resp:
-        return resp.read()
+def get(url: str, attempts: int = 4) -> bytes:
+    """GET with retry: PhysioNet answered HTTP 502 once during the first run."""
+    last: Exception | None = None
+    for i in range(attempts):
+        req = urllib.request.Request(url, headers={"User-Agent": "t8-frontier/1.0"})
+        try:
+            with urllib.request.urlopen(req, timeout=120) as resp:
+                return resp.read()
+        except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError) as exc:
+            last = exc
+            time.sleep(1.5 * (i + 1))
+    raise RuntimeError(f"could not fetch {url}: {last}")
 
 
 def main() -> int:
