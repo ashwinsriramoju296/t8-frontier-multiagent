@@ -1,0 +1,27 @@
+{
+  "piece": "P5",
+  "dataset": "NASA FIRMS (inventory #6), EU bbox, 7-day",
+  "client": "EU water utility (archetype)",
+  "catchment": {
+    "name": "EU catchment (archetype)",
+    "lat": 45.0,
+    "lon": 10.0
+  },
+  "radius_km": 100.0,
+  "hotspots_total": 32,
+  "hotspots_nearby": 1,
+  "total_frp_mw": 8.35,
+  "risk_level": "MEDIUM",
+  "nearby": [
+    {
+      "distance_km": 61.65,
+      "hotspot": {
+        "lat": 45.45356,
+        "lon": 10.45269,
+        "acq_date": "2026-12-13",
+        "confidence": 36,
+        "frp": 8.35
+      }
+    }
+  ]
+}

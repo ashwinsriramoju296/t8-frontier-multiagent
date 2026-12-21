@@ -51,6 +51,23 @@ reports/                   generated metrics
 DATA.md                    provenance and licences
 ```
 
+## Day 2 - 2026-12-21 (prototype)
+
+| Piece | Title | Primary industry | Country | Dataset (inventory #) |
+|---|---|---|---|---|
+| P4 | Port Hazard Feed | Marine | Monaco | NASA NeoWs API (#5) |
+| P5 | Catchment Fire Risk Board | Water | EU | NASA FIRMS (#6) |
+| P6 | Component Health Board | Aviation | Kuwait | NASA C-MAPSS (#4) |
+
+Quick start:
+```
+python3 scripts/fetch_data.py
+python3 -m unittest discover -s tests -t . -v   # 50 tests
+python3 p4_neows_port/run.py
+python3 p5_firms_water/run.py
+python3 p6_cmapss_health/run.py
+```
+
 ## Limits
 
 - Prototype only. Not for clinical, orbital-operations or regulatory use.

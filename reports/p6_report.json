@@ -1,0 +1,89 @@
+{
+  "piece": "P6",
+  "dataset": "NASA C-MAPSS (inventory #4), FD001",
+  "client": "Kuwait aviation (archetype)",
+  "engines_total": 100,
+  "critical_count": 29,
+  "warning_count": 26,
+  "healthy_count": 45,
+  "critical_threshold": 0.2,
+  "most_critical": {
+    "engine_id": 34,
+    "cycles_observed": 203,
+    "rul": 7,
+    "total_life": 210,
+    "remaining_life_ratio": 0.0333
+  },
+  "board": [
+    {
+      "engine_id": 34,
+      "cycles_observed": 203,
+      "rul": 7,
+      "total_life": 210,
+      "remaining_life_ratio": 0.0333
+    },
+    {
+      "engine_id": 81,
+      "cycles_observed": 213,
+      "rul": 8,
+      "total_life": 221,
+      "remaining_life_ratio": 0.0362
+    },
+    {
+      "engine_id": 31,
+      "cycles_observed": 196,
+      "rul": 8,
+      "total_life": 204,
+      "remaining_life_ratio": 0.0392
+    },
+    {
+      "engine_id": 68,
+      "cycles_observed": 187,
+      "rul": 8,
+      "total_life": 195,
+      "remaining_life_ratio": 0.041
+    },
+    {
+      "engine_id": 76,
+      "cycles_observed": 205,
+      "rul": 10,
+      "total_life": 215,
+      "remaining_life_ratio": 0.0465
+    },
+    {
+      "engine_id": 35,
+      "cycles_observed": 198,
+      "rul": 11,
+      "total_life": 209,
+      "remaining_life_ratio": 0.0526
+    },
+    {
+      "engine_id": 82,
+      "cycles_observed": 162,
+      "rul": 9,
+      "total_life": 171,
+      "remaining_life_ratio": 0.0526
+    },
+    {
+      "engine_id": 42,
+      "cycles_observed": 156,
+      "rul": 10,
+      "total_life": 166,
+      "remaining_life_ratio": 0.0602
+    },
+    {
+      "engine_id": 49,
+      "cycles_observed": 303,
+      "rul": 21,
+      "total_life": 324,
+      "remaining_life_ratio": 0.0648
+    },
+    {
+      "engine_id": 20,
+      "cycles_observed": 184,
+      "rul": 16,
+      "total_life": 200,
+      "remaining_life_ratio": 0.08
+    }
+  ]
+}

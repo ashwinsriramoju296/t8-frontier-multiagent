@@ -1,0 +1,18 @@
+{
+  "piece": "P4",
+  "track": 8,
+  "day": 2,
+  "title": "Port Hazard Feed for a Monaco Marine Operator",
+  "dataset": "NASA NeoWs API (Asteroid Threat) - inventory #5",
+  "prototype": true,
+  "run_id": "2026-12-21-t8-d2",
+  "agents": [
+    {"role": "Research", "input": "inventory.md #5 NASA NeoWs API; Monaco marine operator", "action": "Checked which open-data hazard feed gives object diameter, velocity and miss distance per day", "output": "NeoWs feed chosen; 11 Earth approaches on 2026-12-21..22", "status": "done"},
+    {"role": "Data", "input": "NASA NeoWs feed 2026-12-21..2026-12-22", "action": "Fetched feed with DEMO_KEY, stored data/neows_feed_p4.json", "output": "11 elements, 11 Earth approaches", "status": "done"},
+    {"role": "Model", "input": "diameter km, velocity km/s, miss distance km", "action": "Sphere mass model, kinetic energy, TNT conversion, log risk index", "output": "Top object risk index reported; density 3000 kg/m3 stated", "status": "done"},
+    {"role": "Build", "input": "p4_neows_port/screening.py + run.py", "action": "Pure-stdlib module and runner; writes reports/p4_report.json", "output": "7 unit tests cover energy scaling, sort order, triage", "status": "done"},
+    {"role": "Observe", "input": "ranked approach list", "action": "Rank triage; port risk level from max risk index", "output": "Operator split: 8 MONITOR, 3 RADAR-FOLLOWUP; risk level MEDIUM", "status": "done"},
+    {"role": "Creative", "input": "one board, port authority, one budget", "action": "Turned ranking into radar tasking vs TLE refresh so the buyer sees a decision", "output": "Board answers which objects need radar time today", "status": "done"},
+    {"role": "Chief", "input": "risk index, buyer archetype, country", "action": "Shipped rank triage; killed absolute-threshold alert on a quiet day", "output": "Metric: 11 approaches scored, 3 RADAR-FOLLOWUP, port risk MEDIUM", "status": "done"}
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "piece": "P5",
+  "track": 8,
+  "day": 2,
+  "title": "Catchment Fire Risk Board for an EU Water Utility",
+  "dataset": "NASA FIRMS (inventory #6), EU bbox, 7-day",
+  "prototype": true,
+  "run_id": "2026-12-21-t8-d2",
+  "agents": [
+    {"role": "Research", "input": "inventory.md #6 NASA FIRMS; EU water utility", "action": "Checked FIRMS 7-day global CSV for EU hotspots", "output": "32 hotspots in EU bbox 35-50N, -10 to 25E", "status": "done"},
+    {"role": "Data", "input": "FIRMS 7-day global CSV", "action": "Filtered to EU bbox, stored data/firms_eu.csv", "output": "32 hotspots cached", "status": "done"},
+    {"role": "Model", "input": "hotspot lat/lon, FRP, catchment center", "action": "Haversine distance, radius filter, FRP sum, risk level", "output": "1 hotspot within 100 km of catchment; risk MEDIUM", "status": "done"},
+    {"role": "Build", "input": "p5_firms_water/risk.py + run.py", "action": "Pure-stdlib module and runner; writes reports/p5_report.json", "output": "5 unit tests", "status": "done"},
+    {"role": "Observe", "input": "nearby hotspots", "action": "Risk level from count of nearby hotspots", "output": "1 nearby, total FRP reported", "status": "done"},
+    {"role": "Creative", "input": "one board, utility operator, one budget", "action": "Turned hotspots into a catchment risk level and FRP total", "output": "Board answers whether to raise drought alert", "status": "done"},
+    {"role": "Chief", "input": "risk level, buyer archetype, country", "action": "Shipped count-based risk level; killed a binary fire/no-fire flag", "output": "Metric: 32 hotspots, 1 nearby, risk MEDIUM", "status": "done"}
+  ]
+}

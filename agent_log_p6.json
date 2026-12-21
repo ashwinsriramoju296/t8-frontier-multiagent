@@ -1,0 +1,18 @@
+{
+  "piece": "P6",
+  "track": 8,
+  "day": 2,
+  "title": "Component Health Board for a Kuwait Aviation Operator",
+  "dataset": "NASA C-MAPSS (inventory #4), FD001",
+  "prototype": true,
+  "run_id": "2026-12-21-t8-d2",
+  "agents": [
+    {"role": "Research", "input": "inventory.md #4 C-MAPSS; Kuwait aviation", "action": "Checked C-MAPSS FD001 for run-to-failure engine trajectories", "output": "100 test engines with observed cycles and RUL", "status": "done"},
+    {"role": "Data", "input": "C-MAPSS test_FD001.txt + RUL_FD001.txt", "action": "Parsed engines, computed remaining life ratio, stored data/cmapss_health.csv", "output": "100 engines cached", "status": "done"},
+    {"role": "Model", "input": "cycles observed, RUL, total life", "action": "Remaining life ratio = RUL / (observed + RUL); threshold 0.20 critical", "output": "29 critical, 26 warning, 45 healthy", "status": "done"},
+    {"role": "Build", "input": "p6_cmapss_health/health.py + run.py", "action": "Pure-stdlib module and runner; writes reports/p6_report.json", "output": "6 unit tests", "status": "done"},
+    {"role": "Observe", "input": "health board", "action": "Sorted engines by remaining life ratio; flagged critical", "output": "Most critical engine reported", "status": "done"},
+    {"role": "Creative", "input": "one board, maintenance planner, one budget", "action": "Turned ratios into critical/warning/healthy bands", "output": "Board answers which engines need shop visits", "status": "done"},
+    {"role": "Chief", "input": "health ratio, buyer archetype, country", "action": "Shipped threshold bands; killed a single global RUL number", "output": "Metric: 100 engines, 29 critical, 26 warning, 45 healthy", "status": "done"}
+  ]
+}
