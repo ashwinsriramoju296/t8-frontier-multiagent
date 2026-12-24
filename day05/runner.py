@@ -1,0 +1,29 @@
+"""Run the three Track 8 day 5 prototypes and write one agent log per piece."""
+import json
+import os
+import sys
+
+import pieces
+
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "logs")
+
+
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    results = []
+    for fn in (pieces.p13_monaco, pieces.p14_eu_fleet, pieces.p15_kuwait_repurpose):
+        r = fn()
+        log = r.pop("log")
+        path = log.write(os.path.join(OUT, f"agent_log_{r['piece']}.json"))
+        r["log_path"] = path
+        r["agents_ok"] = log.coverage()
+        r["steps"] = len(log.steps)
+        results.append(r)
+        print(r["piece"], r["country"], r["industry"], "agents", r["agents_ok"], "steps", r["steps"])
+        print("  result:", json.dumps(r["result"])[:220])
+    json.dump(results, open(os.path.join(OUT, "results.json"), "w"), indent=1)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
