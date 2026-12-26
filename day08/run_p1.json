@@ -1,0 +1,29 @@
+{
+ "prototype": "P1 AIRGUARD-KW",
+ "date": "2026-12-26",
+ "dataset": "Open-Meteo Air Quality API",
+ "url": "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=29.3759&longitude=47.9774&hourly=pm10,pm2_5,ozone,nitrogen_dioxide&past_days=2&forecast_days=3&timezone=Asia%2FKuwait",
+ "summary": {
+  "hours": 120,
+  "pm10_mean": 109.25,
+  "pm10_max": 365.1,
+  "pm25_mean": 55.71,
+  "pm25_max": 98.3,
+  "hazard_max": 8.11,
+  "peak_time": "2026-12-24T14:00",
+  "severe_hours": 42,
+  "forecast_max_hazard": 6.55,
+  "forecast_peak_time": "2026-12-26T08:00",
+  "forecast_peak_risk": 82
+ },
+ "alert": {
+  "schema": "airguard_kw_alert.v1",
+  "site": "Kuwait City industrial belt",
+  "severity": "SEVERE",
+  "peak_time": "2026-12-24T14:00",
+  "risk": 100,
+  "forecast_peak": "2026-12-26T08:00",
+  "forecast_risk": 82
+ },
+ "text": "AIRGUARD-KW: Kuwait City peak PM10 365.1 ug/m3 at 2026-12-24T14:00; 42 severe hours; forecast peak 2026-12-26T08:00 (risk 82/100)."
+}

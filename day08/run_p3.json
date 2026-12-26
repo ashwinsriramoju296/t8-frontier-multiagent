@@ -1,0 +1,50 @@
+{
+ "prototype": "P3 FXSENTRY-MC",
+ "date": "2026-12-26",
+ "dataset": "ECB euro foreign exchange reference rates via Frankfurter API",
+ "url": "https://api.frankfurter.dev/v1/2026-11-01..2026-12-24?base=EUR&symbols=USD,GBP,CHF,JPY",
+ "summary": {
+  "USD": {
+   "start": 1.1172,
+   "end": 1.0695,
+   "change_pct": -4.27,
+   "high": 1.1267,
+   "low": 1.0678,
+   "vol_ann_pct": 5.33,
+   "max_drawdown_pct": -5.23
+  },
+  "GBP": {
+   "start": 0.8338,
+   "end": 0.83718,
+   "change_pct": 0.41,
+   "high": 0.83885,
+   "low": 0.8329,
+   "vol_ann_pct": 2.39,
+   "max_drawdown_pct": -0.44
+  },
+  "CHF": {
+   "start": 0.9194,
+   "end": 0.9249,
+   "change_pct": 0.6,
+   "high": 0.9326,
+   "low": 0.9085,
+   "vol_ann_pct": 5.22,
+   "max_drawdown_pct": -1.95
+  },
+  "JPY": {
+   "start": 175.68,
+   "end": 173.21,
+   "change_pct": -1.41,
+   "high": 178.3,
+   "low": 172.65,
+   "vol_ann_pct": 6.23,
+   "max_drawdown_pct": -3.17
+  }
+ },
+ "brief": {
+  "verdict": "HEDGE_REVIEW",
+  "text": "Monaco treasury FX brief: ECB reference fixings from 2026-10-30 to 2026-12-24 (40 business days). EUR/USD moved from 1.1172 to 1.0695, a change of -4.27% (USD firmed vs EUR). EUR/USD maximum drawdown over the window was -5.23% and annualised volatility 5.33%. EUR/JPY had the highest annualised volatility at 6.23%; EUR/GBP was the calmest at 2.39% vol and 0.41% change.",
+  "numbers_checked": 15,
+  "untraceable": []
+ }
+}
