@@ -1,0 +1,143 @@
+{
+ "prototype": "P3 FXSENTRY-MC",
+ "date": "2026-12-26",
+ "steps": [
+  {
+   "role": "Research",
+   "input": "Monaco private-bank treasury monthly FX brief",
+   "action": "Pick ECB euro foreign exchange reference rates via Frankfurter API; no advice language",
+   "output": {
+    "dataset": "ECB euro foreign exchange reference rates via Frankfurter API",
+    "url": "https://api.frankfurter.dev/v1/2026-11-01..2026-12-24?base=EUR&symbols=USD,GBP,CHF,JPY",
+    "base": "EUR",
+    "pairs": [
+     "USD",
+     "GBP",
+     "CHF",
+     "JPY"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "role": "Data",
+   "input": "EUR base series for USD, GBP, CHF, JPY",
+   "action": "Load 40 daily fixings and count observations",
+   "output": {
+    "days": 40,
+    "pairs": [
+     "USD",
+     "GBP",
+     "CHF",
+     "JPY"
+    ],
+    "observations": 160,
+    "start_date": "2026-10-30",
+    "end_date": "2026-12-24"
+   },
+   "status": "ok"
+  },
+  {
+   "role": "Model",
+   "input": "Daily fixings",
+   "action": "Compute change, high, low, annualised log-return volatility and max drawdown per pair",
+   "output": {
+    "USD": {
+     "start": 1.1172,
+     "end": 1.0695,
+     "change_pct": -4.27,
+     "high": 1.1267,
+     "low": 1.0678,
+     "vol_ann_pct": 5.33,
+     "max_drawdown_pct": -5.23
+    },
+    "GBP": {
+     "start": 0.8338,
+     "end": 0.83718,
+     "change_pct": 0.41,
+     "high": 0.83885,
+     "low": 0.8329,
+     "vol_ann_pct": 2.39,
+     "max_drawdown_pct": -0.44
+    },
+    "CHF": {
+     "start": 0.9194,
+     "end": 0.9249,
+     "change_pct": 0.6,
+     "high": 0.9326,
+     "low": 0.9085,
+     "vol_ann_pct": 5.22,
+     "max_drawdown_pct": -1.95
+    },
+    "JPY": {
+     "start": 175.68,
+     "end": 173.21,
+     "change_pct": -1.41,
+     "high": 178.3,
+     "low": 172.65,
+     "vol_ann_pct": 6.23,
+     "max_drawdown_pct": -3.17
+    }
+   },
+   "status": "ok"
+  },
+  {
+   "role": "Build",
+   "input": "Pair statistics",
+   "action": "Build FXSENTRY-MC briefing payload (schema v1, currency EUR)",
+   "output": {
+    "schema": "fxsentry_mc_brief.v1",
+    "verdict": "HEDGE_REVIEW",
+    "top_mover": "USD",
+    "top_vol": "JPY"
+   },
+   "status": "ok"
+  },
+  {
+   "role": "Observe",
+   "input": "Date series and values",
+   "action": "Check order, duplicates, nulls and publication lag",
+   "output": {
+    "days": 40,
+    "first_date": "2026-10-30",
+    "last_date": "2026-12-24",
+    "sorted_unique": true,
+    "missing_observations": 0,
+    "lag_days": 2,
+    "status": "ok"
+   },
+   "status": "ok"
+  },
+  {
+   "role": "Creative",
+   "input": "Pair statistics and traceability whitelist",
+   "action": "GenAI-style template narrative over real numbers then check every number is traceable",
+   "output": {
+    "sentences": [
+     "Monaco treasury FX brief: ECB reference fixings from 2026-10-30 to 2026-12-24 (40 business days).",
+     "EUR/USD moved from 1.1172 to 1.0695, a change of -4.27% (USD firmed vs EUR).",
+     "EUR/USD maximum drawdown over the window was -5.23% and annualised volatility 5.33%.",
+     "EUR/JPY had the highest annualised volatility at 6.23%; EUR/GBP was the calmest at 2.39% vol and 0.41% change."
+    ],
+    "traceability": {
+     "numbers_checked": 15,
+     "untraceable": []
+    }
+   },
+   "status": "ok"
+  },
+  {
+   "role": "Chief",
+   "input": "All agent outputs",
+   "action": "Decide offer, kill one risk, set next action",
+   "output": {
+    "decision": "GO: offer FXSENTRY-MC monthly EUR brief to Monaco wealth desks at EUR 1,900/month",
+    "risk_killed": "Killed free-form LLM prose and any advice wording: template output is tied to ECB fixings and the traceability check rejects any number not in the stats table",
+    "next_action": "Deliver one monthly brief to a Monaco family-office treasury desk and compare it to their manual month-end note",
+    "buyer": "Monaco private bank / family office treasury desk",
+    "price": "EUR 1,900/month"
+   },
+   "status": "ok"
+  }
+ ]
+}

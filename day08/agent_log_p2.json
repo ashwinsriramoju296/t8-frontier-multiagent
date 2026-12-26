@@ -1,0 +1,111 @@
+{
+ "prototype": "P2 SHELFVISION-BH",
+ "date": "2026-12-26",
+ "steps": [
+  {
+   "role": "Research",
+   "input": "Bahrain food importer shelf-label audit brief",
+   "action": "Choose Open Food Facts product records and pack-front images as the reference catalogue",
+   "output": {
+    "dataset": "Open Food Facts API v2 product endpoint",
+    "endpoint": "https://world.openfoodfacts.org/api/v2/product/{barcode}.json",
+    "image_license": "Open Food Facts images CC-BY-SA",
+    "why": "first-pass shelf triage from public pack fronts"
+   },
+   "status": "ok"
+  },
+  {
+   "role": "Data",
+   "input": "8 product records with pack-front images",
+   "action": "Load records and count Nutri-Score grades and NOVA groups",
+   "output": {
+    "products": 8,
+    "grades": {
+     "e": 6,
+     "a": 1,
+     "c": 1
+    },
+    "nova4": 7
+   },
+   "status": "ok"
+  },
+  {
+   "role": "Model",
+   "input": "Image features: mean RGB, red share, green share, image size",
+   "action": "CV colour class + resolution rules: red pack on grade A-C, green cue on grade D-E, low resolution",
+   "output": {
+    "scanned": 8,
+    "ok": 7,
+    "review": 1,
+    "green_cue_products": 0,
+    "flagged": [
+     "3245412567216"
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "role": "Build",
+   "input": "Audit rows",
+   "action": "Build SHELFVISION-BH compliance payload (schema v1, currency BHD)",
+   "output": {
+    "schema": "shelfvision_bh_audit.v1",
+    "flagged_skus": [
+     "3245412567216"
+    ],
+    "flagged_detail": [
+     {
+      "code": "3245412567216",
+      "name": "Maxi Tranches Complet",
+      "grade": "c",
+      "nova": 4,
+      "color_class": "red",
+      "red_share": 0.495,
+      "green_share": 0.015,
+      "image_size": [
+       198,
+       400
+      ],
+      "verdict": "REVIEW",
+      "reasons": [
+       "red_pack_over_good_grade"
+      ]
+     }
+    ]
+   },
+   "status": "ok"
+  },
+  {
+   "role": "Observe",
+   "input": "Image records",
+   "action": "Check image presence, coverage and minimum resolution",
+   "output": {
+    "images_present": 8,
+    "products": 8,
+    "coverage_pct": 100.0,
+    "min_image_side_px": 151
+   },
+   "status": "ok"
+  },
+  {
+   "role": "Creative",
+   "input": "Audit summary",
+   "action": "Write buyer-facing line with real counts",
+   "output": "SHELFVISION-BH reviewed 8 pack fronts: 7 OK, 1 need label review; 0 pack fronts show a green colour cue.",
+   "status": "ok"
+  },
+  {
+   "role": "Chief",
+   "input": "All agent outputs",
+   "action": "Decide pilot go/no-go, kill one risk, set next action",
+   "output": {
+    "decision": "GO: sell SHELFVISION-BH label-image audit to Bahrain food importers at BHD 490/month per importer",
+    "risk_killed": "Killed custom CNN training and grade-only flagging: colour-plus-resolution rules on public pack images need zero training labels and catch shelf appearance that the grade alone misses",
+    "next_action": "Audit 200 SKUs for one Bahrain food importer and compare REVIEW rows to their manual label check",
+    "buyer": "Bahrain food importer / retail compliance lead",
+    "price": "BHD 490/month per importer"
+   },
+   "status": "ok"
+  }
+ ]
+}

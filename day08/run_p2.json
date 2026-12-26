@@ -1,0 +1,142 @@
+{
+ "prototype": "P2 SHELFVISION-BH",
+ "date": "2026-12-26",
+ "dataset": {
+  "source": "Open Food Facts API v2 product endpoint",
+  "url": "https://world.openfoodfacts.org/data"
+ },
+ "summary": {
+  "scanned": 8,
+  "ok": 7,
+  "review": 1,
+  "green_cue_products": 0,
+  "flagged": [
+   "3245412567216"
+  ]
+ },
+ "audit": [
+  {
+   "code": "3017620422003",
+   "name": "Nutella",
+   "grade": "e",
+   "nova": 4,
+   "color_class": "red",
+   "red_share": 0.373,
+   "green_share": 0.001,
+   "image_size": [
+    400,
+    367
+   ],
+   "verdict": "OK",
+   "reasons": []
+  },
+  {
+   "code": "5449000000996",
+   "name": "Coca-Cola Original",
+   "grade": "e",
+   "nova": 4,
+   "color_class": "red",
+   "red_share": 0.875,
+   "green_share": 0.0,
+   "image_size": [
+    151,
+    400
+   ],
+   "verdict": "OK",
+   "reasons": []
+  },
+  {
+   "code": "8076800195057",
+   "name": "Spaghetti N\u00ba5",
+   "grade": "a",
+   "nova": 1,
+   "color_class": "neutral",
+   "red_share": 0.034,
+   "green_share": 0.0,
+   "image_size": [
+    398,
+    400
+   ],
+   "verdict": "OK",
+   "reasons": []
+  },
+  {
+   "code": "5000159484695",
+   "name": "Twix glac\u00e9",
+   "grade": "e",
+   "nova": 4,
+   "color_class": "red",
+   "red_share": 0.739,
+   "green_share": 0.0,
+   "image_size": [
+    400,
+    296
+   ],
+   "verdict": "OK",
+   "reasons": []
+  },
+  {
+   "code": "7622300489434",
+   "name": "Oreo Enrobed",
+   "grade": "e",
+   "nova": 4,
+   "color_class": "red",
+   "red_share": 0.261,
+   "green_share": 0.011,
+   "image_size": [
+    400,
+    285
+   ],
+   "verdict": "OK",
+   "reasons": []
+  },
+  {
+   "code": "4008400402222",
+   "name": "Nutella",
+   "grade": "e",
+   "nova": 4,
+   "color_class": "red",
+   "red_share": 0.319,
+   "green_share": 0.0,
+   "image_size": [
+    400,
+    368
+   ],
+   "verdict": "OK",
+   "reasons": []
+  },
+  {
+   "code": "3245412567216",
+   "name": "Maxi Tranches Complet",
+   "grade": "c",
+   "nova": 4,
+   "color_class": "red",
+   "red_share": 0.495,
+   "green_share": 0.015,
+   "image_size": [
+    198,
+    400
+   ],
+   "verdict": "REVIEW",
+   "reasons": [
+    "red_pack_over_good_grade"
+   ]
+  },
+  {
+   "code": "8000500037560",
+   "name": "bueno",
+   "grade": "e",
+   "nova": 4,
+   "color_class": "red",
+   "red_share": 0.34,
+   "green_share": 0.0,
+   "image_size": [
+    400,
+    196
+   ],
+   "verdict": "OK",
+   "reasons": []
+  }
+ ],
+ "text": "SHELFVISION-BH reviewed 8 pack fronts: 7 OK, 1 need label review; 0 pack fronts show a green colour cue."
+}

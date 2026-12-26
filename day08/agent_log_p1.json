@@ -1,0 +1,98 @@
+{
+ "prototype": "P1 AIRGUARD-KW",
+ "date": "2026-12-26",
+ "steps": [
+  {
+   "role": "Research",
+   "input": "Kuwait refinery HSE brief; public hourly air quality",
+   "action": "Set WHO 2021 24h thresholds (PM2.5 15, PM10 45 ug/m3); pick Open-Meteo Air Quality API",
+   "output": {
+    "thresholds": {
+     "pm2_5": 15,
+     "pm10": 45
+    },
+    "source": "Open-Meteo Air Quality API",
+    "url": "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=29.3759&longitude=47.9774&hourly=pm10,pm2_5,ozone,nitrogen_dioxide&past_days=2&forecast_days=3&timezone=Asia%2FKuwait"
+   },
+   "status": "ok"
+  },
+  {
+   "role": "Data",
+   "input": "Kuwait City 29.3759N 47.9774E; 120 hourly samples",
+   "action": "Load hourly PM10, PM2.5, ozone, NO2 and summarise",
+   "output": {
+    "hours": 120,
+    "pm10_mean": 109.25,
+    "pm10_max": 365.1,
+    "pm25_mean": 55.71,
+    "pm25_max": 98.3
+   },
+   "status": "ok"
+  },
+  {
+   "role": "Model",
+   "input": "Hourly PM10 and PM2.5",
+   "action": "Hazard ratio max(PM10/45, PM2.5/15); risk 0-100 = 100*ratio/8 capped; severe needs 2h mean ratio >= 4",
+   "output": {
+    "hazard_max": 8.11,
+    "peak_time": "2026-12-24T14:00",
+    "peak_risk": 100,
+    "severe_hours": 42,
+    "watch_hours": 120,
+    "forecast_max_hazard": 6.55,
+    "forecast_peak_time": "2026-12-26T08:00",
+    "forecast_peak_risk": 82
+   },
+   "status": "ok"
+  },
+  {
+   "role": "Build",
+   "input": "Model risk summary",
+   "action": "Build AIRGUARD-KW alert payload (schema v1, currency KWD)",
+   "output": {
+    "schema": "airguard_kw_alert.v1",
+    "site": "Kuwait City industrial belt",
+    "severity": "SEVERE",
+    "peak_time": "2026-12-24T14:00",
+    "risk": 100,
+    "forecast_peak": "2026-12-26T08:00",
+    "forecast_risk": 82
+   },
+   "status": "ok"
+  },
+  {
+   "role": "Observe",
+   "input": "Raw hourly series",
+   "action": "Check hourly gaps, negative or null values, coverage and lag",
+   "output": {
+    "gaps": 0,
+    "bad_values": 0,
+    "coverage_pct": 100.0,
+    "start": "2026-12-24T00:00",
+    "end": "2026-12-28T23:00",
+    "lag_days": 2
+   },
+   "status": "ok"
+  },
+  {
+   "role": "Creative",
+   "input": "Risk summary and forecast peak",
+   "action": "Write one operator alert line with real numbers",
+   "output": "AIRGUARD-KW: Kuwait City peak PM10 365.1 ug/m3 at 2026-12-24T14:00; 42 severe hours; forecast peak 2026-12-26T08:00 (risk 82/100).",
+   "status": "ok"
+  },
+  {
+   "role": "Chief",
+   "input": "All agent outputs",
+   "action": "Decide pilot go/no-go, kill one risk, set next action",
+   "output": {
+    "decision": "GO: sell AIRGUARD-KW pilot to Kuwait industrial HSE teams at KWD 1,250/month per site",
+    "risk_killed": "Killed a private sensor-network build and single-hour alerting: public hourly API gives 120h coverage at zero hardware, and 2-hour persistence removes single-spike false alarms",
+    "next_action": "Run a 14-day alert pilot with one Kuwait refinery HSE team and compare alerts to their fixed monitors",
+    "buyer": "Kuwait refinery / petrochemical HSE operations manager",
+    "price": "KWD 1,250/month per industrial site"
+   },
+   "status": "ok"
+  }
+ ]
+}

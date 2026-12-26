@@ -1,0 +1,43 @@
+{
+ "live": false,
+ "prototypes": [
+  {
+   "piece": "p1",
+   "prototype": "P1 AIRGUARD-KW",
+   "agents": 7,
+   "chief": {
+    "decision": "GO: sell AIRGUARD-KW pilot to Kuwait industrial HSE teams at KWD 1,250/month per site",
+    "risk_killed": "Killed a private sensor-network build and single-hour alerting: public hourly API gives 120h coverage at zero hardware, and 2-hour persistence removes single-spike false alarms",
+    "next_action": "Run a 14-day alert pilot with one Kuwait refinery HSE team and compare alerts to their fixed monitors",
+    "buyer": "Kuwait refinery / petrochemical HSE operations manager",
+    "price": "KWD 1,250/month per industrial site"
+   }
+  },
+  {
+   "piece": "p2",
+   "prototype": "P2 SHELFVISION-BH",
+   "agents": 7,
+   "chief": {
+    "decision": "GO: sell SHELFVISION-BH label-image audit to Bahrain food importers at BHD 490/month per importer",
+    "risk_killed": "Killed custom CNN training and grade-only flagging: colour-plus-resolution rules on public pack images need zero training labels and catch shelf appearance that the grade alone misses",
+    "next_action": "Audit 200 SKUs for one Bahrain food importer and compare REVIEW rows to their manual label check",
+    "buyer": "Bahrain food importer / retail compliance lead",
+    "price": "BHD 490/month per importer"
+   }
+  },
+  {
+   "piece": "p3",
+   "prototype": "P3 FXSENTRY-MC",
+   "agents": 7,
+   "chief": {
+    "decision": "GO: offer FXSENTRY-MC monthly EUR brief to Monaco wealth desks at EUR 1,900/month",
+    "risk_killed": "Killed free-form LLM prose and any advice wording: template output is tied to ECB fixings and the traceability check rejects any number not in the stats table",
+    "next_action": "Deliver one monthly brief to a Monaco family-office treasury desk and compare it to their manual month-end note",
+    "buyer": "Monaco private bank / family office treasury desk",
+    "price": "EUR 1,900/month"
+   }
+  }
+ ],
+ "tests_passed": 31,
+ "tests_total": 31
+}
