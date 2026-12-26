@@ -1,0 +1,22 @@
+{
+  "title": "FXSENTRY-MC — Monaco ECB FX treasury brief",
+  "uid": "t8d08-p3-fxsentry-mc",
+  "schemaVersion": 39,
+  "version": 1,
+  "timezone": "Europe/Monaco",
+  "refresh": "6h",
+  "tags": ["track8", "day08", "genai", "monaco", "fxsentry-mc"],
+  "time": {"from": "now-90d", "to": "now"},
+  "panels": [
+    {"id": 1, "type": "timeseries", "title": "ECB reference rates (per 1 EUR)", "gridPos": {"x": 0, "y": 0, "w": 16, "h": 9},
+     "targets": [{"refId": "A", "expr": "fxsentry_ecb_rate{pair=\"USD\"}", "legendFormat": "EUR/USD"}, {"refId": "B", "expr": "fxsentry_ecb_rate{pair=\"GBP\"}", "legendFormat": "EUR/GBP"}, {"refId": "C", "expr": "fxsentry_ecb_rate{pair=\"CHF\"}", "legendFormat": "EUR/CHF"}, {"refId": "D", "expr": "fxsentry_ecb_rate{pair=\"JPY\"}", "legendFormat": "EUR/JPY"}]},
+    {"id": 2, "type": "stat", "title": "Verdict", "gridPos": {"x": 16, "y": 0, "w": 8, "h": 4},
+     "targets": [{"refId": "A", "expr": "fxsentry_verdict"}]},
+    {"id": 3, "type": "stat", "title": "Numbers checked / untraceable", "gridPos": {"x": 16, "y": 4, "w": 8, "h": 5},
+     "targets": [{"refId": "A", "expr": "fxsentry_numbers_checked"}, {"refId": "B", "expr": "fxsentry_untraceable_numbers"}]},
+    {"id": 4, "type": "table", "title": "Pair stats (change %, ann vol %, max drawdown %)", "gridPos": {"x": 0, "y": 9, "w": 14, "h": 8},
+     "targets": [{"refId": "A", "expr": "fxsentry_change_pct"}, {"refId": "B", "expr": "fxsentry_vol_ann_pct"}, {"refId": "C", "expr": "fxsentry_max_drawdown_pct"}]},
+    {"id": 5, "type": "text", "title": "GenAI treasury brief (ECB numbers only)", "gridPos": {"x": 14, "y": 9, "w": 10, "h": 8},
+     "options": {"content": "Monaco treasury FX brief: ECB reference fixings, 40 business days. EUR/USD fell 4.27% (1.1172 to 1.0695). EUR/JPY highest annualised volatility at 6.23%; EUR/GBP calmest at 2.39%. EUR/USD max drawdown -5.23%."}}
+  ]
+}

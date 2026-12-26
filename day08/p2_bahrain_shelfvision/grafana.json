@@ -1,0 +1,25 @@
+{
+  "title": "SHELFVISION-BH — Bahrain pack-front CV label audit",
+  "uid": "t8d08-p2-shelfvision-bh",
+  "schemaVersion": 39,
+  "version": 1,
+  "timezone": "Asia/Bahrain",
+  "refresh": "1h",
+  "tags": ["track8", "day08", "computer-vision", "bahrain", "shelfvision-bh"],
+  "time": {"from": "now-24h", "to": "now"},
+  "panels": [
+    {"id": 1, "type": "stat", "title": "SKUs scanned", "gridPos": {"x": 0, "y": 0, "w": 6, "h": 6},
+     "targets": [{"refId": "A", "expr": "shelfvision_skus_scanned"}]},
+    {"id": 2, "type": "stat", "title": "OK", "gridPos": {"x": 6, "y": 0, "w": 6, "h": 6},
+     "targets": [{"refId": "A", "expr": "shelfvision_skus_ok"}]},
+    {"id": 3, "type": "stat", "title": "REVIEW", "gridPos": {"x": 12, "y": 0, "w": 6, "h": 6},
+     "targets": [{"refId": "A", "expr": "shelfvision_skus_review"}]},
+    {"id": 4, "type": "stat", "title": "Image coverage %", "gridPos": {"x": 18, "y": 0, "w": 6, "h": 6},
+     "targets": [{"refId": "A", "expr": "shelfvision_image_coverage_pct"}]},
+    {"id": 5, "type": "bargauge", "title": "Red pack share by SKU", "gridPos": {"x": 0, "y": 6, "w": 12, "h": 9},
+     "targets": [{"refId": "A", "expr": "shelfvision_red_share{code=~\"$code\"}", "legendFormat": "{{code}}"}]},
+    {"id": 6, "type": "table", "title": "Flagged SKUs (red pack on grade A-C, green cue on D-E)", "gridPos": {"x": 12, "y": 6, "w": 12, "h": 9},
+     "targets": [{"refId": "A", "expr": "shelfvision_review_reasons"}]}
+  ],
+  "templating": {"list": [{"name": "code", "type": "query", "query": "label_values(shelfvision_red_share, code)"}]}
+}

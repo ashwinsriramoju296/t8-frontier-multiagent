@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ashwinsriramoju296/t8-frontier-multiagent/day08/p2_bahrain_shelfvision/schema.json",
+  "title": "shelfvision_bh_audit.v1",
+  "type": "object",
+  "required": ["prototype", "date", "dataset", "summary", "audit", "text"],
+  "properties": {
+    "prototype": {"const": "P2 SHELFVISION-BH"},
+    "date": {"type": "string", "pattern": "^2026-12-26$"},
+    "dataset": {"type": "object"},
+    "summary": {
+      "type": "object",
+      "required": ["scanned", "ok", "review", "green_cue_products", "flagged"],
+      "properties": {
+        "scanned": {"type": "integer", "minimum": 1},
+        "ok": {"type": "integer", "minimum": 0},
+        "review": {"type": "integer", "minimum": 0},
+        "green_cue_products": {"type": "integer", "minimum": 0},
+        "flagged": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "audit": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["code", "name", "grade", "nova", "color_class", "red_share", "green_share", "image_size", "verdict", "reasons"],
+        "properties": {
+          "code": {"type": "string"},
+          "name": {"type": "string"},
+          "grade": {"enum": ["a", "b", "c", "d", "e"]},
+          "nova": {"type": ["integer", "null"]},
+          "color_class": {"enum": ["red", "green", "neutral"]},
+          "red_share": {"type": "number", "minimum": 0, "maximum": 1},
+          "green_share": {"type": "number", "minimum": 0, "maximum": 1},
+          "image_size": {"type": "array", "items": {"type": "integer"}, "minItems": 2, "maxItems": 2},
+          "verdict": {"enum": ["OK", "REVIEW"]},
+          "reasons": {"type": "array", "items": {"enum": ["low_resolution", "red_pack_over_good_grade", "green_cue_on_poor_grade", "missing_image"]}}
+        }
+      }
+    },
+    "text": {"type": "string", "minLength": 1}
+  },
+  "additionalProperties": false
+}

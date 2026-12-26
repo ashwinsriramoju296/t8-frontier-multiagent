@@ -1,0 +1,25 @@
+{
+  "title": "AIRGUARD-KW — Kuwait air quality observability",
+  "uid": "t8d08-p1-airguard-kw",
+  "schemaVersion": 39,
+  "version": 1,
+  "timezone": "Asia/Kuwait",
+  "refresh": "5m",
+  "tags": ["track8", "day08", "observability", "kuwait", "airguard-kw"],
+  "time": {"from": "now-5d", "to": "now"},
+  "panels": [
+    {"id": 1, "type": "timeseries", "title": "PM10 hourly (ug/m3) vs WHO 45", "gridPos": {"x": 0, "y": 0, "w": 12, "h": 8},
+     "targets": [{"refId": "A", "expr": "airguard_pm10_ugm3", "legendFormat": "PM10"}, {"refId": "B", "expr": "airguard_who_pm10_limit", "legendFormat": "WHO 45"}]},
+    {"id": 2, "type": "timeseries", "title": "PM2.5 hourly (ug/m3) vs WHO 15", "gridPos": {"x": 12, "y": 0, "w": 12, "h": 8},
+     "targets": [{"refId": "A", "expr": "airguard_pm25_ugm3", "legendFormat": "PM2.5"}, {"refId": "B", "expr": "airguard_who_pm25_limit", "legendFormat": "WHO 15"}]},
+    {"id": 3, "type": "gauge", "title": "Hazard ratio now (max of PM10/45, PM2.5/15)", "gridPos": {"x": 0, "y": 8, "w": 8, "h": 8},
+     "fieldConfig": {"defaults": {"thresholds": {"steps": [{"color": "green", "value": null}, {"color": "yellow", "value": 1}, {"color": "orange", "value": 2}, {"color": "red", "value": 4}]}}},
+     "targets": [{"refId": "A", "expr": "airguard_hazard_ratio"}]},
+    {"id": 4, "type": "stat", "title": "Severe hours (2h persistent hazard >= 4)", "gridPos": {"x": 8, "y": 8, "w": 8, "h": 8},
+     "targets": [{"refId": "A", "expr": "airguard_severe_hours"}]},
+    {"id": 5, "type": "stat", "title": "Forecast peak risk (0-100)", "gridPos": {"x": 16, "y": 8, "w": 8, "h": 8},
+     "targets": [{"refId": "A", "expr": "airguard_forecast_peak_risk"}]},
+    {"id": 6, "type": "table", "title": "Data quality", "gridPos": {"x": 0, "y": 16, "w": 24, "h": 6},
+     "targets": [{"refId": "A", "expr": "airguard_coverage_pct"}, {"refId": "B", "expr": "airguard_gaps"}, {"refId": "C", "expr": "airguard_bad_values"}]}
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ashwinsriramoju296/t8-frontier-multiagent/day08/p1_kuwait_airsec/schema.json",
+  "title": "airguard_kw_alert.v1",
+  "type": "object",
+  "required": ["prototype", "date", "dataset", "url", "summary", "alert", "text"],
+  "properties": {
+    "prototype": {"const": "P1 AIRGUARD-KW"},
+    "date": {"type": "string", "pattern": "^2026-12-26$"},
+    "dataset": {"type": "string"},
+    "url": {"type": "string", "format": "uri"},
+    "summary": {
+      "type": "object",
+      "required": ["hours", "pm10_mean", "pm10_max", "pm25_mean", "pm25_max", "hazard_max", "peak_time", "severe_hours", "forecast_max_hazard", "forecast_peak_time", "forecast_peak_risk"],
+      "properties": {
+        "hours": {"type": "integer", "minimum": 1},
+        "pm10_mean": {"type": "number"},
+        "pm10_max": {"type": "number"},
+        "pm25_mean": {"type": "number"},
+        "pm25_max": {"type": "number"},
+        "hazard_max": {"type": "number"},
+        "peak_time": {"type": "string"},
+        "severe_hours": {"type": "integer", "minimum": 0},
+        "forecast_max_hazard": {"type": "number"},
+        "forecast_peak_time": {"type": "string"},
+        "forecast_peak_risk": {"type": "integer", "minimum": 0, "maximum": 100}
+      }
+    },
+    "alert": {
+      "type": "object",
+      "required": ["schema", "site", "severity", "peak_time", "risk", "forecast_peak", "forecast_risk"],
+      "properties": {
+        "schema": {"const": "airguard_kw_alert.v1"},
+        "site": {"type": "string"},
+        "severity": {"enum": ["WATCH", "SEVERE"]},
+        "peak_time": {"type": "string"},
+        "risk": {"type": "integer", "minimum": 0, "maximum": 100},
+        "forecast_peak": {"type": "string"},
+        "forecast_risk": {"type": "integer", "minimum": 0, "maximum": 100}
+      }
+    },
+    "text": {"type": "string", "minLength": 1}
+  },
+  "additionalProperties": false
+}
