@@ -1,0 +1,12 @@
+...............................
+----------------------------------------------------------------------
+Ran 31 tests in 0.014s
+
+OK
+p1 P1 AIRGUARD-KW agents=7 wrote=run_p1.json
+  chief: GO: sell AIRGUARD-KW pilot to Kuwait industrial HSE teams at KWD 1,250/month per site
+p2 P2 SHELFVISION-BH agents=7 wrote=run_p2.json
+  chief: GO: sell SHELFVISION-BH label-image audit to Bahrain food importers at BHD 490/month per importer
+p3 P3 FXSENTRY-MC agents=7 wrote=run_p3.json
+  chief: GO: offer FXSENTRY-MC monthly EUR brief to Monaco wealth desks at EUR 1,900/month
+TESTS 31/31 passed
