@@ -1,0 +1,21 @@
+{
+ "piece": "P2",
+ "track": 8,
+ "day": 9,
+ "prototype": "P2 YARDLOGIC-BH",
+ "date": "2026-12-27",
+ "dataset": "AI4I 2020 Predictive Maintenance Dataset (UCI ID 601)",
+ "licence": "CC BY 4.0 (UCI Machine Learning Repository)",
+ "url": "https://archive.ics.uci.edu/static/public/601/ai4i+2020+predictive+maintenance+dataset.zip",
+ "rows": 10000,
+ "pulled_utc": "2026-12-27T08:35:07+00:00",
+ "steps": [
+  {"role": "Research", "input": "Bahrain yacht refit yard service desk; open sensor table", "action": "Select a labelled public table and state the physics rules first", "output": {"dataset": "AI4I 2020 Predictive Maintenance Dataset (UCI ID 601)", "licence": "CC BY 4.0 (UCI Machine Learning Repository)", "rows": 10000, "rules": ["HDF delta<8.6K", "PWF power<3.5kW or >9kW", "OSF wear*torque>type limit", "TWF wear>=200min"]}, "status": "ok"},
+  {"role": "Data", "input": "ai4i2020.csv, 14 columns, 10000 rows", "action": "Parse with csv; keep UDI and the five failure-mode flags", "output": {"rows": 10000, "failures": 339, "base_failure_rate_pct": 3.39, "modes": {"TWF": 46, "HDF": 115, "PWF": 95, "OSF": 98, "RNF": 19}, "pulled_utc": "2026-12-27T08:35:07+00:00"}, "status": "ok"},
+  {"role": "Model", "input": "Temperatures, rpm, torque, tool wear, product type", "action": "Score 0-100 from the worst physical margin; rank; band P1-P4", "output": {"top_uid": 503, "top_score": 100, "top_mode": "TWF", "p1_assets": 487, "bands": {"P1": {"rows": 487, "failures": 95, "failure_rate_pct": 19.51}, "P2": {"rows": 440, "failures": 47, "failure_rate_pct": 10.68}, "P3": {"rows": 537, "failures": 62, "failure_rate_pct": 11.55}, "P4": {"rows": 8536, "failures": 135, "failure_rate_pct": 1.58}}, "p1_lift_over_base": 5.75}, "status": "ok"},
+  {"role": "Build", "input": "Ranked worklist and bands", "action": "Build the payload and serve the worklist on a stdlib HTTP handler", "output": {"schema": "yardlogic_bh.v1", "currency": "BHD", "routes": ["/health", "/worklist?limit=20&priority=P1", "/asset/<udi>"], "top3": [{"uid": 503, "product": "L47682", "score": 100, "priority": "P1", "mode": "TWF", "action": "tool change before next shift"}], "price": "BHD 780/month per yard"}, "status": "ok"},
+  {"role": "Observe", "input": "Bands joined to real failure flags", "action": "Measure failure rate per band and the P1 lift", "output": {"p1_failure_rate_pct": 19.51, "p4_failure_rate_pct": 1.58, "p1_lift_over_base": 5.75, "base_failure_rate_pct": 3.39}, "status": "ok"},
+  {"role": "Creative", "input": "Top asset, counts, lift", "action": "Write one service-manager line with real counts", "output": "YARDLOGIC-BH: 487 of 10000 assets in P1 at 3.39% base failure rate; top UDI 503 (L47682) scores 100/100 on TWF; P1 carries 5.75x the base failure rate.", "status": "ok"},
+  {"role": "Chief", "input": {"logs_read": ["Research", "Data", "Model", "Build", "Observe", "Creative"], "data": {"rows": 10000, "failures": 339}, "model": {"p1_assets": 487}, "quality": {"p1_lift": 5.75}}, "action": "Read the six logs and set the pilot decision", "output": {"decision": "GO: pilot YARDLOGIC-BH at BHD 780/month per yard; 487 assets in P1 and 5.75x base lift", "risk_killed": "Killed model training: four stated physics rules put 487 assets in P1 at a 19.51% failure rate, so no labels are needed to rank work", "next_action": "Load one yard's 90 days of lift-truck and tender-engine rows into the handler and compare the P1 queue to their breakdown log", "buyer": "Bahrain yacht refit yard / dealer service manager", "price": "BHD 780/month per yard"}, "status": "ok"}
+ ]
+}
