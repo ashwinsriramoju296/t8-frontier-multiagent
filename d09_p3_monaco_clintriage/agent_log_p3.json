@@ -1,0 +1,21 @@
+{
+ "piece": "P3",
+ "track": 8,
+ "day": 9,
+ "prototype": "P3 CLINTRIAGE-MC",
+ "date": "2026-12-27",
+ "dataset": "UCI Heart Disease, Cleveland processed (ID 45)",
+ "licence": "CC BY 4.0 (UCI Machine Learning Repository)",
+ "url": "https://archive.ics.uci.edu/ml/machine-learning-databases/heart-disease/processed.cleveland.data",
+ "rows": 303,
+ "pulled_utc": "2026-12-27T08:35:07+00:00",
+ "steps": [
+  {"role": "Research", "input": "Monaco cardiology desk; open labelled clinical table", "action": "Pick UCI Cleveland; state the baseline rule and the split before training", "output": {"dataset": "UCI Heart Disease, Cleveland processed (ID 45)", "licence": "CC BY 4.0 (UCI Machine Learning Repository)", "rows": 303, "target": "num >= 1", "baseline_rule": "ST depression oldpeak >= 1.0 mm", "split": "every 3rd row to test"}, "status": "ok"},
+  {"role": "Data", "input": "processed.cleveland.data, 14 columns, '?' for missing", "action": "Drop rows with '?' in ca or thal and count them; keep 13 features and label", "output": {"rows_raw": 303, "rows_used": 297, "dropped_missing": 6, "positives": 137, "train_rows": 198, "test_rows": 99, "test_positives": 45, "pulled_utc": "2026-12-27T08:35:07+00:00"}, "status": "ok"},
+  {"role": "Model", "input": "13 features, standardised on the train split only", "action": "Fit logistic regression by gradient descent (600 epochs, lr 0.25), cut 0.5", "output": {"cut": 0.5, "referrals": 43, "auroc": 0.9066, "accuracy": 0.8384, "sensitivity": 0.8, "specificity": 0.8704}, "status": "ok"},
+  {"role": "Build", "input": "Test scores and the baseline on the same rows", "action": "Build the CLINTRIAGE-MC payload (schema v1, EUR) with both side by side", "output": {"schema": "clintriage_mc.v1", "currency": "EUR", "model": {"accuracy": 0.8384, "sensitivity": 0.8, "specificity": 0.8704, "auroc": 0.9066}, "baseline": {"accuracy": 0.7273, "sensitivity": 0.6667, "specificity": 0.7778, "auroc": 0.7874}, "same_test_rows": 99, "price": "EUR 2,100/month per clinic desk"}, "status": "ok"},
+  {"role": "Observe", "input": "Both metric sets on the identical test rows", "action": "Compare accuracy, sensitivity, specificity, AUROC; list the confound", "output": {"model_minus_baseline_auroc": 0.1192, "model_minus_baseline_sensitivity": 0.1333, "confound": "ca and thal are downstream tests, so this is referral triage, not a first-visit screen", "dropped_rows": 6}, "status": "ok"},
+  {"role": "Creative", "input": "Both metric sets on the same rows", "action": "Write one clinic-desk line with real numbers", "output": "CLINTRIAGE-MC: on 99 held-out patients the model reaches AUROC 0.91 and sensitivity 0.80; the oldpeak>=1.0 baseline on the same rows reaches AUROC 0.79 and sensitivity 0.67.", "status": "ok"},
+  {"role": "Chief", "input": {"logs_read": ["Research", "Data", "Model", "Build", "Observe", "Creative"], "data": {"rows_used": 297, "test_rows": 99}, "model": {"auroc": 0.9066}, "quality": {"baseline_auroc": 0.7874}}, "action": "Read the six logs; decide only if the model beats the stated baseline", "output": {"decision": "GO: pilot CLINTRIAGE-MC at EUR 2,100/month per clinic desk; the model beats oldpeak by 0.12 AUROC on the same 99 rows", "risk_killed": "Killed the single-marker screen: oldpeak alone misses 15 of 99 positives, the model misses 9", "next_action": "Run 200 retrospective referrals with one Monaco cardiology desk and compare the queue order to their triage notes", "buyer": "Monaco private cardiology clinic triage desk", "price": "EUR 2,100/month per clinic desk"}, "status": "ok"}
+ ]
+}
