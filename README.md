@@ -68,6 +68,36 @@ python3 p5_firms_water/run.py
 python3 p6_cmapss_health/run.py
 ```
 
+## Day 11 - 2026-12-29 (prototype)
+
+| Piece | Title | Primary industry | Country | Dataset (inventory #) | Price |
+|---|---|---|---|---|---|
+| P34 | BATTGATE-KW | 24 Automotive / EV | Kuwait | 19 EV Battery Life, Severson et al. 2019 (#19) | KWD 3,800 per fleet pilot |
+| P35 | SEPSISGATE-BH | 57 Medical AI | Bahrain | 15 Sepsis Early Warning, PhysioNet Challenge 2019 (#15) | BHD 2,600 per ward |
+| P36 | ENGINESLOT-EU | 27 Aerospace | EU | 4 NASA C-MAPSS FD001 (#4) | EUR 6,200 per fleet |
+
+All three are **PROTOTYPE** only. Hosted URL, live Grafana, Docker daemon and Neon are
+BLOCKED-TOOL for this track and already logged.
+
+Quick start:
+```
+python3 day11/fetch_d11.py        # EV battery, PhysioNet sepsis, NASA C-MAPSS
+python3 -m unittest discover -s day11/tests -t . -v   # 18 tests
+python3 day11/run_all.py
+```
+
+Summary: [day11.md](day11.md). Each piece has 7 agent steps in `agent_log_p34.json`,
+`agent_log_p35.json`, `agent_log_p36.json`; all 7 status ok.
+
+Measured results (real data):
+- P34 BATTGATE-KW: 94 cells monitored, 90 alerts (79 hits, 2 misses, 10 false alarms), median lead 144 cycles, 5% margin below the fitted fade curve, 0.88 Ah warranty line.
+- P35 SEPSISGATE-BH: 60 real stays, 11 septic; 4 early alarms, mean lead 101.5 h (median 79.5 h), false alarm rate 10.89% of non-sepsis hours.
+- P36 ENGINESLOT-EU: RUL RMSE 17.90 cycles, NASA score 295.88; 25 of 100 units flagged for a slot within 45 cycles (25 hits, 0 false flags, 3 missed).
+
+Skills: [day11-p34-battfade](skills/track-08/day11-p34-battfade.md),
+[day11-p35-sepsisgate](skills/track-08/day11-p35-sepsisgate.md),
+[day11-p36-engineslot](skills/track-08/day11-p36-engineslot.md).
+
 ## Limits
 
 - Prototype only. Not for clinical, orbital-operations or regulatory use.
