@@ -14,7 +14,7 @@
 - Key insight: a stated SIRS+MAP rule alarms 4 of 11 septic stays with a median 79.5 h lead and a visible 10.89% hourly false alarm load; the value is the lead time and a visible alarm, not the 0.5535 AUROC.
 - Decision made: GO at BHD 2,600 per ward.
 - Risk killed: a silent-ward screen that waits for the onset label, and a black-box score with no false alarm number.
-- MCPs used: GitHub, Notion, Linear, Jira, Slack, Hugging Face, Drive, Docs, Calendar, Tasks, Sheets, Gmail (see day11.md).
+- MCPs used: GitHub, Notion, Linear, Jira, Slack, Hugging Face, Google Drive (googledrive_pear-medina), Google Docs, Google Calendar, Google Tasks, Gmail, NASA, Tavily. Google Drive account googledrive_cerin-indeed returned a permission error and was not used.
 - Price line: BHD 2,600 per ward.
 
 Run: `python3 day11/fetch_d11.py && python3 day11/p35_bahrain_sepsisgate/pipeline.py`

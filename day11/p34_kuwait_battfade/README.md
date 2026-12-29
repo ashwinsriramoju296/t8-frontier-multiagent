@@ -15,7 +15,7 @@
 - Key insight: a per-cell fade-curve residual gate catches 79 of 81 EOL cells before 0.88 Ah with a long median lead; a fleet-average warranty curve would hide early-knee cells.
 - Decision made: GO at KWD 3,800 per fleet pilot.
 - Risk killed: fleet-average battery health and a single warranty date for the whole fleet.
-- MCPs used: GitHub, Notion, Linear, Jira, Slack, Hugging Face, Drive, Docs, Calendar, Tasks, Sheets, Gmail (see day11.md).
+- MCPs used: GitHub, Notion, Linear, Jira, Slack, Hugging Face, Google Drive (googledrive_pear-medina), Google Docs, Google Calendar, Google Tasks, Gmail, NASA, Tavily. Google Drive account googledrive_cerin-indeed returned a permission error and was not used.
 - Price line: KWD 3,800 per fleet pilot.
 
 Run: `python3 day11/fetch_d11.py && python3 day11/p34_kuwait_battfade/pipeline.py`

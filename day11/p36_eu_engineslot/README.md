@@ -14,7 +14,7 @@
 - Key insight: raw sensor levels plus early and recent deltas cut RMSE from 21.89 (raw only) to 17.90 and give a 25-unit slot list with zero false flags at the 45-cycle window.
 - Decision made: GO at EUR 6,200 per fleet.
 - Risk killed: a fixed-interval maintenance calendar and a constant-RUL forecast (best constant 80 cycles: RMSE 41.80).
-- MCPs used: GitHub, Notion, Linear, Jira, Slack, Hugging Face, Drive, Docs, Calendar, Tasks, Sheets, Gmail (see day11.md).
+- MCPs used: GitHub, Notion, Linear, Jira, Slack, Hugging Face, Google Drive (googledrive_pear-medina), Google Docs, Google Calendar, Google Tasks, Gmail, NASA, Tavily. Google Drive account googledrive_cerin-indeed returned a permission error and was not used.
 - Price line: EUR 6,200 per fleet.
 
 Run: `python3 day11/fetch_d11.py && python3 day11/p36_eu_engineslot/pipeline.py`
