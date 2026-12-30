@@ -1,0 +1,15 @@
+{
+  "role": "Data",
+  "input": "raw World Bank series",
+  "action": "Validate rows, compute mean and last value.",
+  "output": {
+    "n_rows": 24,
+    "first_year": 2000,
+    "last_year": 2023,
+    "mean_rd": 2.0063,
+    "last_rd": 2.26145610097042,
+    "min_rd": 1.76090767438578,
+    "max_rd": 2.28457024644672
+  },
+  "status": "ok"
+}
