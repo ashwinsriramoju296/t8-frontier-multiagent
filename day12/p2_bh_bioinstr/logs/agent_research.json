@@ -1,0 +1,11 @@
+{
+  "role": "Research",
+  "input": "Bahrain ground-ops shift lead",
+  "action": "Frame problem: heat, wind and rain stop-work windows, not heat only.",
+  "output": {
+    "problem": "Bahrain ground-ops shift lead needs heat, wind and rain stop-work windows.",
+    "dataset": "Open-Meteo archive Manama 26.0667N 50.5577E, 2025-11-01..2025-12-20, CC BY 4.0",
+    "rows": 50
+  },
+  "status": "ok"
+}
