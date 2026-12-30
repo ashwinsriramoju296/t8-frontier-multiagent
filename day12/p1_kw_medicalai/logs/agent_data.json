@@ -1,0 +1,15 @@
+{
+  "role": "Data",
+  "input": "raw World Bank series",
+  "action": "Validate rows, compute mean and last value.",
+  "output": {
+    "n_rows": 21,
+    "first_year": 2000,
+    "last_year": 2020,
+    "mean_beds": 2.3014,
+    "last_beds": 2.33,
+    "min_beds": 2.0,
+    "max_beds": 2.54
+  },
+  "status": "ok"
+}
