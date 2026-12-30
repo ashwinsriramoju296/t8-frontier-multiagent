@@ -1,0 +1,91 @@
+[
+  {
+    "role": "Research",
+    "input": "EU energy/bio policy analyst",
+    "action": "Frame problem: overall R&D gap to 3% target, not headline only.",
+    "output": {
+      "problem": "EU analyst needs overall R&D trend vs 3% target with holdout check.",
+      "dataset": "World Bank WDI GB.XPD.RSDV.GD.ZS, EU (EUU), 2000:2024, CC BY 4.0",
+      "rows": 24
+    },
+    "status": "ok"
+  },
+  {
+    "role": "Data",
+    "input": "raw World Bank series",
+    "action": "Validate rows, compute mean and last value.",
+    "output": {
+      "n_rows": 24,
+      "first_year": 2000,
+      "last_year": 2023,
+      "mean_rd": 2.0063,
+      "last_rd": 2.26145610097042,
+      "min_rd": 1.76090767438578,
+      "max_rd": 2.28457024644672
+    },
+    "status": "ok"
+  },
+  {
+    "role": "Model",
+    "input": "validated series",
+    "action": "Linear trend fit on first n-1 years; holdout on last; gap to 3% target.",
+    "output": {
+      "slope_per_year": 0.02536,
+      "pred_last": 2.2995,
+      "actual_last": 2.26145610097042,
+      "linear_holdout_err_pct": 1.6832,
+      "naive_holdout_err_pct": 1.5137,
+      "gap_to_3pct": 0.7385,
+      "winner": "naive"
+    },
+    "status": "ok"
+  },
+  {
+    "role": "Build",
+    "input": "model output",
+    "action": "Build R&D gap gate: alert if last R&D < 2.5% GDP.",
+    "output": {
+      "threshold": 2.5,
+      "last_actual": 2.26145610097042,
+      "alert": true,
+      "gap_to_3pct": 0.7385
+    },
+    "status": "ok"
+  },
+  {
+    "role": "Observe",
+    "input": "full series",
+    "action": "Drift check: compare first-half vs second-half slope.",
+    "output": {
+      "slope_first_half": 0.02208,
+      "slope_second_half": 0.01773,
+      "drift": -0.00435,
+      "drift_detected": false
+    },
+    "status": "ok"
+  },
+  {
+    "role": "Creative",
+    "input": "model + observe",
+    "action": "Draft one-line insight headline.",
+    "output": {
+      "headline": "EU R&D: naive flat wins holdout; gap to 3% target 0.74 pp."
+    },
+    "status": "ok"
+  },
+  {
+    "role": "Chief",
+    "input": "all six prior agent logs",
+    "action": "Synthesise decision, risk killed, next action, buyer, price.",
+    "output": {
+      "decision": "GO",
+      "risk_killed": "single-sector headline",
+      "next_action": "Ship R&D gap gate; track convergence to 3%.",
+      "buyer": "EU energy/bio policy analyst",
+      "price": "EUR 6,200/month per analyst seat",
+      "winner": "naive",
+      "gap_to_3pct": 0.7385
+    },
+    "status": "ok"
+  }
+]
