@@ -1,0 +1,15 @@
+{
+  "role": "Model",
+  "input": "validated series",
+  "action": "Linear trend fit on first n-1 years; holdout on last; gap to 3% target.",
+  "output": {
+    "slope_per_year": 0.02536,
+    "pred_last": 2.2995,
+    "actual_last": 2.26145610097042,
+    "linear_holdout_err_pct": 1.6832,
+    "naive_holdout_err_pct": 1.5137,
+    "gap_to_3pct": 0.7385,
+    "winner": "naive"
+  },
+  "status": "ok"
+}
