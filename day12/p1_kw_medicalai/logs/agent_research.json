@@ -1,0 +1,11 @@
+{
+  "role": "Research",
+  "input": "Kuwait hospital-capacity planning desk",
+  "action": "Frame problem: track hospital beds per 1,000 over time and alert on capacity drift.",
+  "output": {
+    "problem": "Kuwait capacity planner needs per-capita bed trend with a holdout check.",
+    "dataset": "World Bank WDI SH.MED.BEDS.ZS, Kuwait, 2000:2024, CC BY 4.0",
+    "rows": 21
+  },
+  "status": "ok"
+}
