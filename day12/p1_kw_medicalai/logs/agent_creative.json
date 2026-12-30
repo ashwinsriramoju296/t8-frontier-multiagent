@@ -1,0 +1,9 @@
+{
+  "role": "Creative",
+  "input": "model + observe",
+  "action": "Draft one-line insight headline.",
+  "output": {
+    "headline": "Kuwait beds: linear trend wins holdout (8.31% vs 14.16%)."
+  },
+  "status": "ok"
+}
