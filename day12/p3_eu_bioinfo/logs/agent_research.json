@@ -1,0 +1,11 @@
+{
+  "role": "Research",
+  "input": "EU energy/bio policy analyst",
+  "action": "Frame problem: overall R&D gap to 3% target, not headline only.",
+  "output": {
+    "problem": "EU analyst needs overall R&D trend vs 3% target with holdout check.",
+    "dataset": "World Bank WDI GB.XPD.RSDV.GD.ZS, EU (EUU), 2000:2024, CC BY 4.0",
+    "rows": 24
+  },
+  "status": "ok"
+}
