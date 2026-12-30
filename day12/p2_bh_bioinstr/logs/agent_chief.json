@@ -1,0 +1,14 @@
+{
+  "role": "Chief",
+  "input": "all six prior agent logs",
+  "action": "Synthesise decision, risk killed, next action, buyer, price.",
+  "output": {
+    "decision": "GO",
+    "risk_killed": "heat-only alert",
+    "next_action": "Ship multi-hazard gate; add humidity if drift rises.",
+    "buyer": "Bahrain ground-ops shift lead",
+    "price": "BHD 2,600/month per ground-ops station",
+    "hazard_days": 3
+  },
+  "status": "ok"
+}
