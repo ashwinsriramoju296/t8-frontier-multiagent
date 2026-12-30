@@ -1,0 +1,12 @@
+{
+  "role": "Observe",
+  "input": "full series",
+  "action": "Drift check: compare first-half vs second-half slope.",
+  "output": {
+    "slope_first_half": 0.02208,
+    "slope_second_half": 0.01773,
+    "drift": -0.00435,
+    "drift_detected": false
+  },
+  "status": "ok"
+}
