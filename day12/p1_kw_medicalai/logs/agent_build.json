@@ -1,0 +1,12 @@
+{
+  "role": "Build",
+  "input": "model output",
+  "action": "Build capacity-drift gate: alert if last beds < fitted curve -5%.",
+  "output": {
+    "fitted_last": 2.1363,
+    "threshold": 2.0294,
+    "last_actual": 2.33,
+    "alert": false
+  },
+  "status": "ok"
+}
