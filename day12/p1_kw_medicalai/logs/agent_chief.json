@@ -1,0 +1,14 @@
+{
+  "role": "Chief",
+  "input": "all six prior agent logs",
+  "action": "Synthesise decision, risk killed, next action, buyer, price.",
+  "output": {
+    "decision": "GO",
+    "risk_killed": "flat baseline",
+    "next_action": "Ship naive baseline as capacity alert; revisit linear if drift flips.",
+    "buyer": "Kuwait hospital-capacity planning desk",
+    "price": "KWD 3,800/month per planning desk",
+    "winner": "linear"
+  },
+  "status": "ok"
+}
