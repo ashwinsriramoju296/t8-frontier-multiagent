@@ -1,0 +1,14 @@
+{
+  "role": "Model",
+  "input": "validated series",
+  "action": "Linear trend fit on first n-1 years; holdout on last year; compare to naive flat.",
+  "output": {
+    "slope_per_year": -0.01559,
+    "pred_last": 2.1363,
+    "actual_last": 2.33,
+    "linear_holdout_err_pct": 8.3149,
+    "naive_holdout_err_pct": 14.1631,
+    "winner": "linear"
+  },
+  "status": "ok"
+}
