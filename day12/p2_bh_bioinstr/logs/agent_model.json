@@ -1,0 +1,13 @@
+{
+  "role": "Model",
+  "input": "validated weather",
+  "action": "Threshold model: heat>=38, wind>=40, rain>=5; union of hazard days.",
+  "output": {
+    "heat_days": 0,
+    "wind_days": 0,
+    "rain_days": 3,
+    "hazard_days": 3,
+    "total_days": 50
+  },
+  "status": "ok"
+}
