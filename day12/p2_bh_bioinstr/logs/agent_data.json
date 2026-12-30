@@ -1,0 +1,13 @@
+{
+  "role": "Data",
+  "input": "raw weather series",
+  "action": "Validate rows, compute counts and peaks.",
+  "output": {
+    "n_rows": 50,
+    "max_tmax": 31.4,
+    "max_wind": 30.4,
+    "total_precip": 27.9,
+    "mean_rh": 66.04
+  },
+  "status": "ok"
+}
