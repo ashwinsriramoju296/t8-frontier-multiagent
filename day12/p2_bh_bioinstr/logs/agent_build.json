@@ -1,0 +1,11 @@
+{
+  "role": "Build",
+  "input": "model output",
+  "action": "Build stop-work gate: WATCH if hazard day, else GO.",
+  "output": {
+    "watch_days": 3,
+    "go_days": 47,
+    "gate": "WATCH on heat/wind/rain thresholds"
+  },
+  "status": "ok"
+}
