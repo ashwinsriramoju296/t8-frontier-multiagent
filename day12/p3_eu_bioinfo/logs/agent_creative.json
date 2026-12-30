@@ -1,0 +1,9 @@
+{
+  "role": "Creative",
+  "input": "model + observe",
+  "action": "Draft one-line insight headline.",
+  "output": {
+    "headline": "EU R&D: naive flat wins holdout; gap to 3% target 0.74 pp."
+  },
+  "status": "ok"
+}
