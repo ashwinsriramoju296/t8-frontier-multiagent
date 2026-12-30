@@ -1,0 +1,82 @@
+[
+  {
+    "role": "Research",
+    "input": "Bahrain ground-ops shift lead",
+    "action": "Frame problem: heat, wind and rain stop-work windows, not heat only.",
+    "output": {
+      "problem": "Bahrain ground-ops shift lead needs heat, wind and rain stop-work windows.",
+      "dataset": "Open-Meteo archive Manama 26.0667N 50.5577E, 2025-11-01..2025-12-20, CC BY 4.0",
+      "rows": 50
+    },
+    "status": "ok"
+  },
+  {
+    "role": "Data",
+    "input": "raw weather series",
+    "action": "Validate rows, compute counts and peaks.",
+    "output": {
+      "n_rows": 50,
+      "max_tmax": 31.4,
+      "max_wind": 30.4,
+      "total_precip": 27.9,
+      "mean_rh": 66.04
+    },
+    "status": "ok"
+  },
+  {
+    "role": "Model",
+    "input": "validated weather",
+    "action": "Threshold model: heat>=38, wind>=40, rain>=5; union of hazard days.",
+    "output": {
+      "heat_days": 0,
+      "wind_days": 0,
+      "rain_days": 3,
+      "hazard_days": 3,
+      "total_days": 50
+    },
+    "status": "ok"
+  },
+  {
+    "role": "Build",
+    "input": "model output",
+    "action": "Build stop-work gate: WATCH if hazard day, else GO.",
+    "output": {
+      "watch_days": 3,
+      "go_days": 47,
+      "gate": "WATCH on heat/wind/rain thresholds"
+    },
+    "status": "ok"
+  },
+  {
+    "role": "Observe",
+    "input": "full series",
+    "action": "Drift check: longest consecutive hazard streak.",
+    "output": {
+      "max_consecutive_hazard": 2
+    },
+    "status": "ok"
+  },
+  {
+    "role": "Creative",
+    "input": "model + observe",
+    "action": "Draft one-line insight headline.",
+    "output": {
+      "headline": "Bahrain: 3 of 50 hazard days, 0 wind + 3 rain beyond heat."
+    },
+    "status": "ok"
+  },
+  {
+    "role": "Chief",
+    "input": "all six prior agent logs",
+    "action": "Synthesise decision, risk killed, next action, buyer, price.",
+    "output": {
+      "decision": "GO",
+      "risk_killed": "heat-only alert",
+      "next_action": "Ship multi-hazard gate; add humidity if drift rises.",
+      "buyer": "Bahrain ground-ops shift lead",
+      "price": "BHD 2,600/month per ground-ops station",
+      "hazard_days": 3
+    },
+    "status": "ok"
+  }
+]
