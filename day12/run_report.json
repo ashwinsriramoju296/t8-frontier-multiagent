@@ -1,0 +1,44 @@
+{
+  "started_utc": "2026-12-30T07:40:45Z",
+  "prototypes": [
+    {
+      "proto": "p1",
+      "agents": 7,
+      "result": {
+        "decision": "GO",
+        "risk_killed": "flat baseline",
+        "next_action": "Ship naive baseline as capacity alert; revisit linear if drift flips.",
+        "buyer": "Kuwait hospital-capacity planning desk",
+        "price": "KWD 3,800/month per planning desk",
+        "winner": "linear"
+      }
+    },
+    {
+      "proto": "p2",
+      "agents": 7,
+      "result": {
+        "decision": "GO",
+        "risk_killed": "heat-only alert",
+        "next_action": "Ship multi-hazard gate; add humidity if drift rises.",
+        "buyer": "Bahrain ground-ops shift lead",
+        "price": "BHD 2,600/month per ground-ops station",
+        "hazard_days": 3
+      }
+    },
+    {
+      "proto": "p3",
+      "agents": 7,
+      "result": {
+        "decision": "GO",
+        "risk_killed": "single-sector headline",
+        "next_action": "Ship R&D gap gate; track convergence to 3%.",
+        "buyer": "EU energy/bio policy analyst",
+        "price": "EUR 6,200/month per analyst seat",
+        "winner": "naive",
+        "gap_to_3pct": 0.7385
+      }
+    }
+  ],
+  "finished_utc": "2026-12-30T07:40:45Z",
+  "total_agents": 21
+}
