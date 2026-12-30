@@ -1,0 +1,9 @@
+{
+  "role": "Creative",
+  "input": "model + observe",
+  "action": "Draft one-line insight headline.",
+  "output": {
+    "headline": "Bahrain: 3 of 50 hazard days, 0 wind + 3 rain beyond heat."
+  },
+  "status": "ok"
+}
