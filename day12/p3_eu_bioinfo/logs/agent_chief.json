@@ -1,0 +1,15 @@
+{
+  "role": "Chief",
+  "input": "all six prior agent logs",
+  "action": "Synthesise decision, risk killed, next action, buyer, price.",
+  "output": {
+    "decision": "GO",
+    "risk_killed": "single-sector headline",
+    "next_action": "Ship R&D gap gate; track convergence to 3%.",
+    "buyer": "EU energy/bio policy analyst",
+    "price": "EUR 6,200/month per analyst seat",
+    "winner": "naive",
+    "gap_to_3pct": 0.7385
+  },
+  "status": "ok"
+}
