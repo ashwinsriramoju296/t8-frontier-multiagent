@@ -1,0 +1,89 @@
+[
+  {
+    "role": "Research",
+    "input": "Kuwait hospital-capacity planning desk",
+    "action": "Frame problem: track hospital beds per 1,000 over time and alert on capacity drift.",
+    "output": {
+      "problem": "Kuwait capacity planner needs per-capita bed trend with a holdout check.",
+      "dataset": "World Bank WDI SH.MED.BEDS.ZS, Kuwait, 2000:2024, CC BY 4.0",
+      "rows": 21
+    },
+    "status": "ok"
+  },
+  {
+    "role": "Data",
+    "input": "raw World Bank series",
+    "action": "Validate rows, compute mean and last value.",
+    "output": {
+      "n_rows": 21,
+      "first_year": 2000,
+      "last_year": 2020,
+      "mean_beds": 2.3014,
+      "last_beds": 2.33,
+      "min_beds": 2.0,
+      "max_beds": 2.54
+    },
+    "status": "ok"
+  },
+  {
+    "role": "Model",
+    "input": "validated series",
+    "action": "Linear trend fit on first n-1 years; holdout on last year; compare to naive flat.",
+    "output": {
+      "slope_per_year": -0.01559,
+      "pred_last": 2.1363,
+      "actual_last": 2.33,
+      "linear_holdout_err_pct": 8.3149,
+      "naive_holdout_err_pct": 14.1631,
+      "winner": "linear"
+    },
+    "status": "ok"
+  },
+  {
+    "role": "Build",
+    "input": "model output",
+    "action": "Build capacity-drift gate: alert if last beds < fitted curve -5%.",
+    "output": {
+      "fitted_last": 2.1363,
+      "threshold": 2.0294,
+      "last_actual": 2.33,
+      "alert": false
+    },
+    "status": "ok"
+  },
+  {
+    "role": "Observe",
+    "input": "full series",
+    "action": "Drift check: compare first-half vs second-half slope.",
+    "output": {
+      "slope_first_half": 0.02,
+      "slope_second_half": -0.017,
+      "drift": -0.037,
+      "drift_detected": false
+    },
+    "status": "ok"
+  },
+  {
+    "role": "Creative",
+    "input": "model + observe",
+    "action": "Draft one-line insight headline.",
+    "output": {
+      "headline": "Kuwait beds: linear trend wins holdout (8.31% vs 14.16%)."
+    },
+    "status": "ok"
+  },
+  {
+    "role": "Chief",
+    "input": "all six prior agent logs",
+    "action": "Synthesise decision, risk killed, next action, buyer, price.",
+    "output": {
+      "decision": "GO",
+      "risk_killed": "flat baseline",
+      "next_action": "Ship naive baseline as capacity alert; revisit linear if drift flips.",
+      "buyer": "Kuwait hospital-capacity planning desk",
+      "price": "KWD 3,800/month per planning desk",
+      "winner": "linear"
+    },
+    "status": "ok"
+  }
+]
