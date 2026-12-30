@@ -1,0 +1,9 @@
+{
+  "role": "Observe",
+  "input": "full series",
+  "action": "Drift check: longest consecutive hazard streak.",
+  "output": {
+    "max_consecutive_hazard": 2
+  },
+  "status": "ok"
+}
