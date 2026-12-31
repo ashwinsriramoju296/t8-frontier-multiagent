@@ -1,0 +1,102 @@
+[
+  {
+    "role": "Research",
+    "input": "Kuwait desalination intake and membrane health",
+    "action": "pick real public datasets not used on days 10-12",
+    "output": {
+      "datasets": [
+        "NASA POWER Daily API",
+        "World Bank Open Data ER.H2O.FWTL.K3"
+      ]
+    },
+    "status": "ok"
+  },
+  {
+    "role": "Data",
+    "input": {
+      "POWER": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M,RH2M,PRECTOTCORR,ALLSKY_SFC_SW_DWN&community=RE&longitude=50.58&latitude=26.22&start=20261218&end=20261230&format=JSON",
+      "WorldBank": "https://api.worldbank.org/v2/country/KWT/indicator/ER.H2O.FWTL.K3?format=json&per_page=10&date=2015:2024"
+    },
+    "action": "fetch live readings with one retry, drop -999 fill values",
+    "output": {
+      "t2m_mean_c": 18.052,
+      "rh_mean_pct": 63.922,
+      "rain_total_mm": 0.17,
+      "solar_mean_kwh_m2": 3.306,
+      "valid_days": 11,
+      "fill_days_dropped": 2,
+      "wb_freshwater_withdrawal_bn_m3": 0.7701,
+      "wb_year": "2022",
+      "errors": []
+    },
+    "status": "ok"
+  },
+  {
+    "role": "Model",
+    "input": {
+      "t2m_mean_c": 18.052,
+      "rh_mean_pct": 63.922,
+      "rain_total_mm": 0.17,
+      "solar_mean_kwh_m2": 3.306
+    },
+    "action": "score membrane fouling risk (humidity, heat, solar, low rain)",
+    "output": {
+      "risk_score_0_100": 50.4,
+      "band": "WATCH"
+    },
+    "status": "ok"
+  },
+  {
+    "role": "Build",
+    "input": {
+      "risk_score_0_100": 50.4,
+      "band": "WATCH"
+    },
+    "action": "build operator triage ticket",
+    "output": {
+      "plant": "Kuwait desalination (prototype)",
+      "risk_score": 50.4,
+      "band": "WATCH",
+      "window": "last valid NASA POWER days up to 2026-12-30"
+    },
+    "status": "ok"
+  },
+  {
+    "role": "Observe",
+    "input": {
+      "valid_days": 11,
+      "fill_days_dropped": 2
+    },
+    "action": "check data coverage and freshness",
+    "output": {
+      "valid_days": 11,
+      "latest_day": "20261228",
+      "fresh": true
+    },
+    "status": "ok"
+  },
+  {
+    "role": "Creative",
+    "input": {
+      "band": "WATCH"
+    },
+    "action": "draft one operator action",
+    "output": "Band WATCH: schedule intake screen check",
+    "status": "ok"
+  },
+  {
+    "role": "Chief",
+    "input": {
+      "risk_score_0_100": 50.4,
+      "band": "WATCH",
+      "wb_freshwater_withdrawal_bn_m3": 0.7701
+    },
+    "action": "final triage decision",
+    "output": {
+      "decision": "triage WATCH",
+      "prototype": true,
+      "tasks": 1
+    },
+    "status": "ok"
+  }
+]
