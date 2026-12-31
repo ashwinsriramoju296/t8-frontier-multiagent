@@ -1,0 +1,105 @@
+[
+  {
+    "role": "Research",
+    "input": "Monaco race event crowd, weather and track risk watch",
+    "action": "pick real public datasets not used on days 10-12",
+    "output": {
+      "datasets": [
+        "Open-Meteo Forecast API (Monaco)",
+        "Open-Meteo Air Quality API (Monaco)",
+        "NASA POWER Daily API (Monaco)"
+      ]
+    },
+    "status": "ok"
+  },
+  {
+    "role": "Data",
+    "input": {
+      "forecast": "https://api.open-meteo.com/v1/forecast?latitude=43.7384&longitude=7.4246&current=temperature_2m,precipitation,wind_gusts_10m,weather_code&hourly=precipitation_probability,wind_gusts_10m&forecast_days=1&timezone=UTC",
+      "air": "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=43.7384&longitude=7.4246&current=pm10,pm2_5",
+      "power": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M,PRECTOTCORR,WS2M,ALLSKY_SFC_SW_DWN&community=RE&longitude=7.4246&latitude=43.7384&start=20261218&end=20261230&format=JSON"
+    },
+    "action": "fetch live forecast, air quality, NASA POWER (retry once)",
+    "output": {
+      "temp_c": 12.2,
+      "wind_gust_kmh_now": 20.9,
+      "precip_mm_now": 0.0,
+      "pm10": 5.5,
+      "pm2_5": 3.6,
+      "power_t2m_mean_c": 13.494,
+      "power_rain_total_mm": 40.68,
+      "power_valid_days": 11,
+      "errors": []
+    },
+    "status": "ok"
+  },
+  {
+    "role": "Model",
+    "input": {
+      "max_gust_kmh": 49.7,
+      "max_precip_prob_pct": 100,
+      "power_rain_total_mm": 40.68,
+      "pm10": 5.5
+    },
+    "action": "score race-day weather and track risk",
+    "output": {
+      "risk_score_0_100": 84.2,
+      "band": "HIGH"
+    },
+    "status": "ok"
+  },
+  {
+    "role": "Build",
+    "input": {
+      "risk_score_0_100": 84.2,
+      "band": "HIGH"
+    },
+    "action": "build Monaco race event risk card",
+    "output": {
+      "venue": "Monaco circuit (prototype)",
+      "risk_score": 84.2,
+      "band": "HIGH",
+      "peak_gust_time_utc": "2026-12-31T15:00",
+      "peak_gust_kmh": 49.7
+    },
+    "status": "ok"
+  },
+  {
+    "role": "Observe",
+    "input": {
+      "hourly_gusts": 24,
+      "power_valid_days": 11
+    },
+    "action": "find peak gust window, check coverage",
+    "output": {
+      "peak_gust_time_utc": "2026-12-31T15:00",
+      "peak_gust_kmh": 49.7,
+      "hours_rain_prob_over_50": 6
+    },
+    "status": "ok"
+  },
+  {
+    "role": "Creative",
+    "input": {
+      "band": "HIGH",
+      "peak_gust_kmh": 49.7
+    },
+    "action": "draft race control note",
+    "output": "Band HIGH: flag 2026-12-31T15:00 UTC gust window for grandstand and trackside checks",
+    "status": "ok"
+  },
+  {
+    "role": "Chief",
+    "input": {
+      "risk_score_0_100": 84.2,
+      "band": "HIGH"
+    },
+    "action": "final event risk decision",
+    "output": {
+      "decision": "race watch HIGH",
+      "prototype": true,
+      "tasks": 1
+    },
+    "status": "ok"
+  }
+]
