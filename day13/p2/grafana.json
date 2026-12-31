@@ -1,0 +1,23 @@
+{
+  "title": "PROTOTYPE P2 - Bahrain Airspace Anomaly Watch",
+  "uid": "t8-d13-p2",
+  "tags": ["PROTOTYPE", "track8", "day13", "BLOCKED-TOOL-no-live-grafana"],
+  "schemaVersion": 39,
+  "version": 1,
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Airspace anomaly risk score (0-100) - PROTOTYPE",
+      "gridPos": {"h": 6, "w": 12, "x": 0, "y": 0},
+      "targets": [{"refId": "A", "datasource": {"type": "json", "uid": "agent-log-p2"}}]
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Open-Meteo hourly visibility / gusts (prototype)",
+      "gridPos": {"h": 6, "w": 12, "x": 12, "y": 0},
+      "targets": [{"refId": "A", "datasource": {"type": "json", "uid": "agent-log-p2"}}]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+[
+  {
+    "role": "Research",
+    "input": "Bahrain airspace and flight movement anomaly watch",
+    "action": "pick live public datasets not used on days 10-12",
+    "output": {
+      "datasets": [
+        "Open-Meteo Forecast API (Manama)",
+        "OpenSky Network REST API"
+      ]
+    },
+    "status": "ok"
+  },
+  {
+    "role": "Data",
+    "input": {
+      "OpenMeteo": "https://api.open-meteo.com/v1/forecast?latitude=26.23&longitude=50.58&current=temperature_2m,relative_humidity_2m,wind_speed_10m,wind_gusts_10m,visibility,weather_code,precipitation&hourly=visibility,wind_gusts_10m&forecast_days=1&timezone=UTC",
+      "OpenSky": "https://opensky-network.org/api/states/all?lamin=25.5&lomin=50.0&lamax=26.6&lomax=51.2"
+    },
+    "action": "fetch live weather and airspace state vectors (one retry)",
+    "output": {
+      "weather_time_utc": "2026-12-31T08:45",
+      "visibility_m": 22280.0,
+      "wind_gusts_kmh": 17.6,
+      "weather_code": 3,
+      "aircraft_count": 2,
+      "flights": [
+        {
+          "icao24": "894095",
+          "callsign": "GFA525",
+          "country": "Bahrain",
+          "alt_m": 1493.52
+        },
+        {
+          "icao24": "4d21c5",
+          "callsign": "EQE202",
+          "country": "Malta",
+          "alt_m": 7993.38
+        }
+      ],
+      "errors": []
+    },
+    "status": "ok"
+  },
+  {
+    "role": "Model",
+    "input": {
+      "min_hourly_visibility_m": 3320.0,
+      "max_hourly_gust_kmh": 34.2,
+      "aircraft_count": 2
+    },
+    "action": "score airspace movement anomaly risk",
+    "output": {
+      "risk_score_0_100": 69.6,
+      "band": "HIGH"
+    },
+    "status": "ok"
+  },
+  {
+    "role": "Build",
+    "input": {
+      "risk_score_0_100": 69.6,
+      "band": "HIGH"
+    },
+    "action": "build Bahrain airspace watch alert",
+    "output": {
+      "airspace": "Bahrain FIR bbox 25.5-26.6N 50.0-51.2E",
+      "risk_score": 69.6,
+      "band": "HIGH",
+      "tracked_aircraft": 2
+    },
+    "status": "ok"
+  },
+  {
+    "role": "Observe",
+    "input": {
+      "hourly_visibility": 24,
+      "hourly_gusts": 24
+    },
+    "action": "find low-visibility hours and peak gust hour",
+    "output": {
+      "low_visibility_hours_under_5000m": 3,
+      "peak_gust_kmh": 34.2,
+      "aircraft_seen": 2
+    },
+    "status": "ok"
+  },
+  {
+    "role": "Creative",
+    "input": {
+      "band": "HIGH",
+      "aircraft_count": 2
+    },
+    "action": "draft operator note",
+    "output": "Band HIGH: verify low-visibility window and reroute check",
+    "status": "ok"
+  },
+  {
+    "role": "Chief",
+    "input": {
+      "risk_score_0_100": 69.6,
+      "band": "HIGH"
+    },
+    "action": "final watch decision",
+    "output": {
+      "decision": "watch HIGH",
+      "prototype": true,
+      "tasks": 1
+    },
+    "status": "ok"
+  }
+]
