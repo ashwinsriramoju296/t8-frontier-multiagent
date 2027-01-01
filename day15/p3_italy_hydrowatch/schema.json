@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "t8_day15_p3_hydrowatch",
+  "type": "object",
+  "required": ["country", "industry_no", "industry", "dataset", "latest_year", "latest_m3_per_capita", "stress_score_0_100", "band"],
+  "properties": {
+    "country": {"const": "Italy"},
+    "industry_no": {"const": 59},
+    "industry": {"const": "Hydrology"},
+    "dataset": {"const": "World Bank ER.H2O.INTR.PC"},
+    "latest_year": {"type": "string"},
+    "latest_m3_per_capita": {"type": "number"},
+    "prev_year": {"type": "string"},
+    "prev_m3_per_capita": {"type": "number"},
+    "change_pct": {"type": "number"},
+    "stress_score_0_100": {"type": "number", "minimum": 0, "maximum": 100},
+    "band": {"enum": ["LOW", "WATCH", "HIGH"]}
+  }
+}
