@@ -1,0 +1,14 @@
+{
+  "title": "T8 D15 P3 Italy Freshwater Stress Watch",
+  "schemaVersion": 39,
+  "panels": [
+    {"type": "stat", "title": "Freshwater m3 per capita (2022)", "gridPos": {"x": 0, "y": 0, "w": 8, "h": 6},
+     "targets": [{"expr": "hydrowatch_latest_m3"}]},
+    {"type": "stat", "title": "Stress score 0-100", "gridPos": {"x": 8, "y": 0, "w": 8, "h": 6},
+     "targets": [{"expr": "hydrowatch_stress_score"}]},
+    {"type": "stat", "title": "Band", "gridPos": {"x": 16, "y": 0, "w": 8, "h": 6},
+     "targets": [{"expr": "hydrowatch_band"}]},
+    {"type": "timeseries", "title": "Freshwater per capita by year", "gridPos": {"x": 0, "y": 6, "w": 24, "h": 8},
+     "targets": [{"expr": "hydrowatch_m3_per_capita"}]}
+  ]
+}
