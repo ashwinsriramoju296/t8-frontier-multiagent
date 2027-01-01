@@ -1,0 +1,14 @@
+{
+  "title": "T8 D15 P2 Germany 5G Open RAN Readiness Watch",
+  "schemaVersion": 39,
+  "panels": [
+    {"type": "stat", "title": "Mobile subs per 100 (2025)", "gridPos": {"x": 0, "y": 0, "w": 8, "h": 6},
+     "targets": [{"expr": "ranwatch_mobile_per_100"}]},
+    {"type": "stat", "title": "Internet users % (2025)", "gridPos": {"x": 8, "y": 0, "w": 8, "h": 6},
+     "targets": [{"expr": "ranwatch_internet_pct"}]},
+    {"type": "stat", "title": "Readiness score 0-100", "gridPos": {"x": 16, "y": 0, "w": 8, "h": 6},
+     "targets": [{"expr": "ranwatch_readiness_score"}]},
+    {"type": "stat", "title": "Band", "gridPos": {"x": 0, "y": 6, "w": 24, "h": 6},
+     "targets": [{"expr": "ranwatch_band"}]}
+  ]
+}
