@@ -1,0 +1,54 @@
+{
+  "title": "PROTOTYPE P1 - Kuwait Energy Storage Grid Stress",
+  "uid": "t8-d14-p1",
+  "tags": [
+    "PROTOTYPE",
+    "track8",
+    "day14",
+    "BLOCKED-TOOL-no-live-grafana"
+  ],
+  "schemaVersion": 39,
+  "version": 1,
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Risk score (0-100) - PROTOTYPE",
+      "gridPos": {
+        "h": 6,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "json",
+            "uid": "agent_log_p1"
+          }
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Source readings (prototype)",
+      "gridPos": {
+        "h": 6,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "json",
+            "uid": "agent_log_p1"
+          }
+        }
+      ]
+    }
+  ]
+}
