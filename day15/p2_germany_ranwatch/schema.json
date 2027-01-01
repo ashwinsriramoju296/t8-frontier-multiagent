@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "t8_day15_p2_ranwatch",
+  "type": "object",
+  "required": ["country", "industry_no", "industry", "dataset", "mobile_per_100", "internet_pct", "readiness_score_0_100", "band"],
+  "properties": {
+    "country": {"const": "Germany"},
+    "industry_no": {"const": 40},
+    "industry": {"const": "5G / Open RAN"},
+    "dataset": {"const": "World Bank IT.CEL.SETS.P2 + IT.NET.USER.ZS"},
+    "mobile_year": {"type": "string"},
+    "internet_year": {"type": "string"},
+    "mobile_per_100": {"type": "number"},
+    "internet_pct": {"type": "number"},
+    "readiness_score_0_100": {"type": "number", "minimum": 0, "maximum": 100},
+    "band": {"enum": ["LOW", "WATCH", "HIGH"]}
+  }
+}
