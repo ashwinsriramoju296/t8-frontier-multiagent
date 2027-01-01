@@ -1,0 +1,104 @@
+[
+  {
+    "role": "Research",
+    "input": "Kuwait energy storage and grid stress",
+    "action": "pick real public datasets not used on days 10-12",
+    "output": {
+      "datasets": [
+        "NASA POWER Daily API",
+        "World Bank EG.USE.ELEC.KH.PC"
+      ]
+    },
+    "status": "ok"
+  },
+  {
+    "role": "Data",
+    "input": {
+      "POWER": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M,RH2M,ALLSKY_SFC_SW_DWN,WS2M&community=RE&longitude=47.9774&latitude=29.3759&start=20261218&end=20261230&format=JSON",
+      "WB": "https://api.worldbank.org/v2/country/KWT/indicator/EG.USE.ELEC.KH.PC?format=json&per_page=10&date=2010:2023"
+    },
+    "action": "fetch live readings with one retry, drop -999 fill values",
+    "output": {
+      "t2m_mean_c": 13.888,
+      "rh_mean_pct": 55.99,
+      "solar_mean_kwh_m2": 3.471,
+      "wind_mean_m_s": 3.753,
+      "valid_days": 11,
+      "fill_days_dropped": 2,
+      "latest_day": "20261228",
+      "wb_elec_use_kwh_per_capita": 16496.2026776994,
+      "wb_year": "2023",
+      "errors": [],
+      "ok": true
+    },
+    "status": "ok"
+  },
+  {
+    "role": "Model",
+    "input": {
+      "t2m_mean_c": 13.888,
+      "rh_mean_pct": 55.99,
+      "solar_mean_kwh_m2": 3.471,
+      "wind_mean_m_s": 3.753
+    },
+    "action": "score grid stress (heat, solar, low wind, humidity)",
+    "output": {
+      "stress_score_0_100": 22.7,
+      "band": "LOW"
+    },
+    "status": "ok"
+  },
+  {
+    "role": "Build",
+    "input": {
+      "stress_score_0_100": 22.7,
+      "band": "LOW"
+    },
+    "action": "build operator triage ticket",
+    "output": {
+      "plant": "Kuwait energy storage (prototype)",
+      "stress_score": 22.7,
+      "band": "LOW",
+      "window": "last valid NASA POWER days to 2026-12-30"
+    },
+    "status": "ok"
+  },
+  {
+    "role": "Observe",
+    "input": {
+      "valid_days": 11,
+      "fill_days_dropped": 2
+    },
+    "action": "check data coverage and freshness",
+    "output": {
+      "valid_days": 11,
+      "latest_day": "20261228",
+      "fresh": true
+    },
+    "status": "ok"
+  },
+  {
+    "role": "Creative",
+    "input": {
+      "band": "LOW"
+    },
+    "action": "draft one operator action",
+    "output": "Band LOW: keep normal monitoring",
+    "status": "ok"
+  },
+  {
+    "role": "Chief",
+    "input": {
+      "stress_score_0_100": 22.7,
+      "band": "LOW",
+      "wb_elec_use_kwh_per_capita": 16496.2026776994
+    },
+    "action": "final triage decision",
+    "output": {
+      "decision": "triage LOW",
+      "prototype": true,
+      "tasks": 1
+    },
+    "status": "ok"
+  }
+]
