@@ -1,0 +1,100 @@
+[
+  {
+    "role": "Research",
+    "input": "Monaco digital service and air quality risk",
+    "action": "pick real public datasets not used on days 10-12",
+    "output": {
+      "datasets": [
+        "Open-Meteo Air Quality API (Monaco)",
+        "World Bank IT.NET.USER.ZS"
+      ]
+    },
+    "status": "ok"
+  },
+  {
+    "role": "Data",
+    "input": {
+      "AQ": "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=43.7384&longitude=7.4246&current=pm10,pm2_5,ozone,nitrogen_dioxide&timezone=auto",
+      "WB": "https://api.worldbank.org/v2/country/MCO/indicator/IT.NET.USER.ZS?format=json&per_page=10&date=2010:2023"
+    },
+    "action": "fetch live readings with one retry",
+    "output": {
+      "pm10": 2.9,
+      "pm2_5": 1.9,
+      "ozone": 59.0,
+      "no2": 2.9,
+      "latest_time": "2027-01-01T05:00",
+      "wb_internet_users_pct": 98.87049866,
+      "wb_year": "2023",
+      "errors": [],
+      "ok": true
+    },
+    "status": "ok"
+  },
+  {
+    "role": "Model",
+    "input": {
+      "pm2_5": 1.9,
+      "ozone": 59.0,
+      "pm10": 2.9,
+      "no2": 2.9
+    },
+    "action": "score digital service risk (PM2.5, ozone, PM10, NO2)",
+    "output": {
+      "digital_risk_0_100": 17.2,
+      "band": "LOW"
+    },
+    "status": "ok"
+  },
+  {
+    "role": "Build",
+    "input": {
+      "digital_risk_0_100": 17.2,
+      "band": "LOW"
+    },
+    "action": "build operator triage ticket",
+    "output": {
+      "site": "Monaco digital services (prototype)",
+      "digital_risk": 17.2,
+      "band": "LOW",
+      "window": "2027-01-01T05:00"
+    },
+    "status": "ok"
+  },
+  {
+    "role": "Observe",
+    "input": {
+      "latest_time": "2027-01-01T05:00"
+    },
+    "action": "check data coverage and freshness",
+    "output": {
+      "latest_time": "2027-01-01T05:00",
+      "fresh": true
+    },
+    "status": "ok"
+  },
+  {
+    "role": "Creative",
+    "input": {
+      "band": "LOW"
+    },
+    "action": "draft one operator action",
+    "output": "Band LOW: keep normal monitoring",
+    "status": "ok"
+  },
+  {
+    "role": "Chief",
+    "input": {
+      "digital_risk_0_100": 17.2,
+      "band": "LOW",
+      "wb_internet_users_pct": 98.87049866
+    },
+    "action": "final triage decision",
+    "output": {
+      "decision": "triage LOW",
+      "prototype": true,
+      "tasks": 1
+    },
+    "status": "ok"
+  }
+]
