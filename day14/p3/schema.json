@@ -1,0 +1,45 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PROTOTYPE P3 agent_log_p3.json - proof file for BLOCKED-TOOL Neon deploy",
+  "type": "array",
+  "minItems": 7,
+  "maxItems": 7,
+  "items": {
+    "type": "object",
+    "required": [
+      "role",
+      "input",
+      "action",
+      "output",
+      "status"
+    ],
+    "properties": {
+      "role": {
+        "type": "string",
+        "enum": [
+          "Research",
+          "Data",
+          "Model",
+          "Build",
+          "Observe",
+          "Creative",
+          "Chief"
+        ]
+      },
+      "input": {},
+      "action": {
+        "type": "string"
+      },
+      "output": {},
+      "status": {
+        "type": "string",
+        "enum": [
+          "ok",
+          "failed"
+        ]
+      }
+    }
+  },
+  "x-neon-table": "agent_log_p3",
+  "x-neon-status": "BLOCKED-TOOL - not deployed, no Neon credentials"
+}
