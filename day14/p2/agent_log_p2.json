@@ -1,0 +1,98 @@
+[
+  {
+    "role": "Research",
+    "input": "Bahrain telecom and chip link risk",
+    "action": "pick real public datasets not used on days 10-12",
+    "output": {
+      "datasets": [
+        "Open-Meteo Forecast API (Manama)",
+        "NOAA SWPC Planetary K-index"
+      ]
+    },
+    "status": "ok"
+  },
+  {
+    "role": "Data",
+    "input": {
+      "OM": "https://api.open-meteo.com/v1/forecast?latitude=26.2285&longitude=50.5860&current=temperature_2m,relative_humidity_2m,wind_speed_10m&timezone=auto",
+      "KP": "https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json"
+    },
+    "action": "fetch live readings with one retry",
+    "output": {
+      "temp_c": 17.1,
+      "rh_pct": 86,
+      "wind_kmh": 18.1,
+      "kp_index": 2.67,
+      "latest_time": "2027-01-01T07:15",
+      "errors": [],
+      "ok": true
+    },
+    "status": "ok"
+  },
+  {
+    "role": "Model",
+    "input": {
+      "kp_index": 2.67,
+      "rh_pct": 86,
+      "wind_kmh": 18.1,
+      "temp_c": 17.1
+    },
+    "action": "score telecom link risk (Kp, humidity, wind, heat)",
+    "output": {
+      "link_risk_0_100": 48.1,
+      "band": "WATCH"
+    },
+    "status": "ok"
+  },
+  {
+    "role": "Build",
+    "input": {
+      "link_risk_0_100": 48.1,
+      "band": "WATCH"
+    },
+    "action": "build operator triage ticket",
+    "output": {
+      "site": "Bahrain telecom and chip (prototype)",
+      "link_risk": 48.1,
+      "band": "WATCH",
+      "window": "2027-01-01T07:15"
+    },
+    "status": "ok"
+  },
+  {
+    "role": "Observe",
+    "input": {
+      "latest_time": "2027-01-01T07:15"
+    },
+    "action": "check data coverage and freshness",
+    "output": {
+      "latest_time": "2027-01-01T07:15",
+      "fresh": true
+    },
+    "status": "ok"
+  },
+  {
+    "role": "Creative",
+    "input": {
+      "band": "WATCH"
+    },
+    "action": "draft one operator action",
+    "output": "Band WATCH: reroute and check ionospheric window",
+    "status": "ok"
+  },
+  {
+    "role": "Chief",
+    "input": {
+      "link_risk_0_100": 48.1,
+      "band": "WATCH",
+      "kp_index": 2.67
+    },
+    "action": "final triage decision",
+    "output": {
+      "decision": "triage WATCH",
+      "prototype": true,
+      "tasks": 1
+    },
+    "status": "ok"
+  }
+]
