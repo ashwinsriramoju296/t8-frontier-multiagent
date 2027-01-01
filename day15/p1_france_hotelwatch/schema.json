@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "t8_day15_p1_hotelwatch",
+  "type": "object",
+  "required": ["country", "industry_no", "industry", "dataset", "latest_year", "latest_nights", "yoy_pct", "demand_score_0_100", "band"],
+  "properties": {
+    "country": {"const": "France"},
+    "industry_no": {"const": 13},
+    "industry": {"const": "Hotel"},
+    "dataset": {"const": "Eurostat tour_occ_ninat"},
+    "latest_year": {"type": "integer"},
+    "latest_nights": {"type": "integer"},
+    "prev_year": {"type": "integer"},
+    "prev_nights": {"type": "integer"},
+    "yoy_pct": {"type": "number"},
+    "demand_score_0_100": {"type": "number", "minimum": 0, "maximum": 100},
+    "band": {"enum": ["LOW", "WATCH", "HIGH"]},
+    "updated": {"type": "string"}
+  }
+}
